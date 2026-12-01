@@ -39,8 +39,3 @@ a {
 .campo-invalido {
     border: 2px solid #a01818;
 }
-.saltar-contenido {
-    display: block;
-    padding: 8px;
-    background-color: white;
-}
