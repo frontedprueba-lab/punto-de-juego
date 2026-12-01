@@ -1,0 +1,13 @@
+PUNTO DE JUEGO
+Fernando Villanueva - REDES Y SOFTWARE CTT
+
+Sitio publicado en GitHub Pages:
+https://frontedprueba-lab.github.io/punto-de-juego/
+
+Repositorio público:
+https://github.com/frontedprueba-lab/punto-de-juego
+
+Configuración: rama main, carpeta / (root).
+Fecha de comprobación: 1 de diciembre de 2026.
+
+Lighthouse Mobile: las seis páginas obtuvieron 100 en Accesibilidad y 100 en SEO. Las capturas están en informe_villanueva.pdf y los informes completos en auditorias_publicas.zip.

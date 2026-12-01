@@ -1,0 +1,41 @@
+RESULTADOS DE VERIFICACIÓN DEL SITIO PUBLICADO
+Punto de Juego
+https://frontedprueba-lab.github.io/punto-de-juego/
+
+30 console.assert: 30 correctos, 0 fallos.
+
+Recorrido del navegador
+1. OK - Inicio, imagen, títulos y navegación de visitante
+2. OK - Protección de las tres páginas privadas para visitante
+3. OK - Seis canchas, filtro por deporte y enlace del visitante
+4. OK - Ingreso vacío y credenciales incorrectas con mensajes exigidos
+5. OK - Ingreso válido y sesión persistente al recargar
+6. OK - Cliente sin acceso al contenido de administración
+7. OK - Cancha preseleccionada desde el catálogo
+8. OK - Reserva incompleta con errores junto a cada campo
+9. OK - Precio socio nocturno 1080, espera 1,5 segundos y bloqueo de doble envío
+10. OK - Rechazo de dos canchas para el mismo cliente y turno
+11. OK - Dos reservas permitidas y tercera rechazada el mismo día
+12. OK - Mis reservas, total, cancelación y persistencia
+13. OK - Reserva cancelada libera turno y cupo del día
+14. OK - Cada cliente solo ve sus reservas
+15. OK - Superposición entre clientes rechazada y precio nocturno no socio 1200
+16. OK - Alta de cancha valida nombre, deporte, precio y duplicados
+17. OK - Alta, desactivación y persistencia de canchas
+18. OK - Administrador ve nombres, filtra y cancela reservas de otro usuario
+19. OK - Canchas desactivadas ocultas y reservas anteriores conservadas
+20. OK - Diseño sin desbordes en 320, 390, 768 y 1366 px y menú colapsable
+21. OK - Administración adaptable y tabla con desplazamiento interno
+22. OK - Consola sin errores ni fallos de console.assert en el recorrido completo
+23. OK - Formulario de ingreso sin desbordes en celular de 320 px
+24. OK - Fallo de fetch informado en la página
+
+Lighthouse Mobile sobre GitHub Pages
+Inicio: Accesibilidad 100; SEO 100 - https://frontedprueba-lab.github.io/punto-de-juego/
+Canchas: Accesibilidad 100; SEO 100 - https://frontedprueba-lab.github.io/punto-de-juego/paginas/canchas.html
+Ingresar: Accesibilidad 100; SEO 100 - https://frontedprueba-lab.github.io/punto-de-juego/paginas/ingresar.html
+Reservar: Accesibilidad 100; SEO 100 - https://frontedprueba-lab.github.io/punto-de-juego/paginas/reservar.html
+Mis reservas: Accesibilidad 100; SEO 100 - https://frontedprueba-lab.github.io/punto-de-juego/paginas/mis-reservas.html
+Administración: Accesibilidad 100; SEO 100 - https://frontedprueba-lab.github.io/punto-de-juego/paginas/administracion.html
+
+Auditorías públicas ejecutadas el 1 de diciembre de 2026.

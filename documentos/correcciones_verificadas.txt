@@ -1,0 +1,12 @@
+CORRECCIONES VERIFICADAS
+Punto de Juego
+1 de diciembre de 2026
+
+1. Ingreso bloqueado durante la carga; Enter no envía datos por GET; funciona al terminar.
+2. Salir en una pestaña oculta Administración y actualiza el menú en la otra.
+3. Ingresar como cliente en otra pestaña no permite mantener el contenido de administrador.
+4. Alta y cambio de estado vuelven a comprobar la sesión antes de guardar.
+
+También se repitió el recorrido completo de 24 grupos de comprobaciones, sin fallos.
+Sitio publicado: https://frontedprueba-lab.github.io/punto-de-juego/.
+Se repitieron los 24 grupos de comprobaciones sobre el sitio público y las seis auditorías Lighthouse Mobile dieron 100 en Accesibilidad y 100 en SEO.

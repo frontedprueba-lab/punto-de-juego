@@ -1,0 +1,40 @@
+PUBLICAR PUNTO DE JUEGO EN GITHUB PAGES
+Fernando Villanueva - REDES Y SOFTWARE CTT
+
+Estado: publicado y comprobado el 1 de diciembre de 2026.
+Sitio: https://frontedprueba-lab.github.io/punto-de-juego/
+Repositorio: https://github.com/frontedprueba-lab/punto-de-juego
+Cuenta: frontedprueba-lab. Rama: main. Carpeta: / (root).
+Las seis páginas obtuvieron 100 en Accesibilidad y 100 en SEO en Lighthouse Mobile. El PDF contiene las capturas públicas. Los pasos siguientes explican el procedimiento para repetir la publicación o mantenerla actualizada.
+
+1. Abrí https://github.com en tu navegador. Si arriba a la derecha aparece tu imagen o un círculo de usuario, presionalo y elegí Your profile. La dirección de la barra es el enlace de tu perfil. Si aparece Sign in, iniciá sesión vos mismo.
+
+2. En tu perfil elegí Repositories y abrí punto-de-juego. frontedprueba-lab es el nombre de la cuenta. Un repositorio es la carpeta del proyecto en GitHub.
+
+3. El repositorio de esta entrega ya está creado y es público. Si repetís el procedimiento para otro proyecto: botón +, New repository, nombre nuevo, Public, Create repository. El sitio de esta entrega solo utiliza cuentas ficticias de demostración.
+
+4. Entrá al repositorio. Elegí Add file y Upload files, o uploading an existing file si el repositorio está vacío. Abrí la carpeta proyecto de esta entrega. Arrastrá SU CONTENIDO a GitHub: index.html, css, js, img, datos, paginas, documentos y leer_primero.txt. Si no se muestra .nojekyll, no impide publicar este sitio de HTML simple. No subas obligatorio_villanueva.zip ni la carpeta trabajo-final, que contiene herramientas de revisión grandes.
+
+5. Verificá en la pantalla de subida que index.html no quede dentro de otra carpeta proyecto. Escribí un mensaje de cambio, por ejemplo Primera versión del obligatorio, y presioná Commit changes.
+
+6. Entrá a Settings del repositorio. En el menú lateral elegí Pages. En Source elegí Deploy from a branch. En Branch elegí main y / (root). Presioná Save. Esperá a que la publicación termine; no siempre es inmediata.
+
+7. Cuando Pages muestre Your site is live at, abrí Visit site. Copiá la dirección EXACTA que muestra GitHub. No se puede asegurar una dirección sin conocer el usuario y el repositorio reales.
+
+8. Probá las seis páginas. Ingresá como cliente y como administrador. Revisá que los datos persistan al recargar. Si aparece 404, verificá que el archivo sea index.html en minúsculas y esté en la raíz. Si faltan estilos o imágenes, revisá la ubicación y los nombres de las carpetas.
+
+9. En Chrome abrí el sitio público y presioná F12. Buscá Lighthouse; puede estar en el menú de herramientas adicionales. Elegí Navigation y Mobile. Marcá Accessibility y SEO. Ejecutá Analyze page load. Se necesitan al menos 80 en ambas categorías, en cada página.
+
+10. Auditá Inicio, Canchas, Ingresar, Reservar, Mis reservas y Administración. Para las páginas privadas, iniciá sesión con el rol correcto antes de auditar y conservá el almacenamiento. Verificá que el informe corresponda al formulario o lista real y no solamente al mensaje de acceso denegado. Guardá una captura donde se vean la URL pública y los dos puntajes de cada página. Guardá también el HTML del informe si es posible.
+
+11. Si alguna categoría queda por debajo de 80, abrí sus avisos, corregí el código, subí los archivos modificados y repetí la auditoría. No escribas correcciones que no realizaste ni inventes puntajes. El informe incluido trae una revisión local previa, identificada como local.
+
+12. El PDF de esta versión ya incluye la URL pública, las seis capturas del sitio publicado y las correcciones realizadas. Cuando cambies el código, actualizá las evidencias y la autoevaluación para que describan la nueva versión.
+
+13. Armá de nuevo obligatorio_villanueva.zip con la carpeta proyecto actualizada. El código dentro del ZIP debe coincidir con el publicado. No copies datos personales ni contraseñas reales: usuarios.json utiliza exclusivamente cuentas ficticias del ejercicio.
+
+14. Subí a la plataforma el ZIP y el PDF definitivo, y pegá el enlace de Pages en el campo de entrega que corresponda. No se realiza la entrega académica desde este proyecto automáticamente.
+
+Ayuda oficial:
+https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+https://developer.chrome.com/docs/lighthouse/overview/
