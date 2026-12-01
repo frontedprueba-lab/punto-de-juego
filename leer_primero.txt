@@ -1,0 +1,23 @@
+PUNTO DE JUEGO - OBLIGATORIO FINAL
+Fernando Villanueva - REDES Y SOFTWARE CTT
+
+1. Abrí esta carpeta proyecto con Visual Studio Code.
+2. Abrí index.html con Live Server. No lo abras con doble clic: fetch necesita HTTP.
+3. Probá estas cuentas ficticias:
+   admin / admin123 (administrador)
+   ana / ana123 (cliente socio)
+   bruno / bruno123 (cliente no socio)
+   carla / carla123 (cliente socio)
+4. Leé documentos/explicacion_paso_a_paso.txt para estudiar el código.
+5. El informe solicitado está en documentos/informe_villanueva.pdf.
+6. Seguí documentos/publicar_en_github_pages.txt para publicar y cerrar las evidencias.
+
+Bootstrap 5.3.8 está incluido localmente. No hace falta instalar Node, React ni una base de datos para utilizar el sitio. La imagen es un SVG original del proyecto.
+
+Los datos iniciales se leen de datos/*.json. Las modificaciones se guardan solo en el navegador con las claves pdj_sesion, pdj_canchas y pdj_reservas. No hay servidor de datos ni sincronización entre dispositivos.
+
+Las 30 pruebas de console.assert se ejecutan al abrir cualquier página. Revisá la consola para comprobar que no haya fallos.
+
+PENDIENTE ANTES DE ENTREGAR: publicar en tu GitHub Pages e incorporar al PDF las capturas Lighthouse Mobile del sitio público. Las pruebas locales no sustituyen esa evidencia.
+
+Revisá el código y practicá las modificaciones de la guía antes de la defensa.
