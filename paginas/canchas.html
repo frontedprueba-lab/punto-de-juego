@@ -1,1 +1,33 @@
-
+<!doctype html>
+<html lang="es-UY">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Explorá las canchas activas de Punto de Juego. Filtrá por deporte y consultá precios por hora y opciones techadas.">
+ <title>Canchas y precios | Punto de Juego</title>
+ <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="../css/bootstrap.min.css">
+ <link rel="stylesheet" href="../css/estilos.css">
+ <script src="../js/bootstrap.bundle.min.js" defer></script>
+ <script src="../js/logica.js" defer></script>
+ <script src="../js/compartido.js" defer></script>
+ <script src="../js/componentes.js" defer></script>
+ <script src="../js/pruebas.js" defer></script>
+ <script src="../js/canchas.js" defer></script>
+</head>
+<body data-pagina="canchas">
+ <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+ <header class="cabecera"><nav class="navbar navbar-expand-lg container" aria-label="Navegación principal">
+  <a class="navbar-brand marca" href="../index.html"><span class="simbolo-marca" aria-hidden="true">P</span> Punto de Juego</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir o cerrar el menú"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="menu-principal"><ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2" id="enlaces-menu"></ul></div>
+ </nav></header>
+ <div class="container"><p id="aviso-global" class="aviso-global" role="status"></p></div>
+ <main id="contenido">
+<section class="container py-5"><p class="antetitulo">EL ESPACIO PARA TU PARTIDO</p><h1>Nuestras canchas</h1><p class="lead">Elegí el deporte. Encontrá tu lugar.</p>
+<div class="panel mb-4"><label class="form-label" for="filtro-deporte">Filtrar por deporte</label><select class="form-select ancho-filtro" id="filtro-deporte"><option value="">Todos los deportes</option><option value="futbol">Fútbol 5</option><option value="padel">Pádel</option><option value="basquetbol">Básquetbol</option></select></div>
+<p id="estado-canchas" role="status">Cargando canchas...</p><p id="cantidad-canchas" aria-live="polite"></p><div class="row g-4" id="lista-canchas"></div></section></main>
+ <footer class="pie"><div class="container d-flex flex-column flex-md-row justify-content-between gap-3"><p class="mb-0 fw-bold">Punto de Juego <span class="fw-normal">· Bella Unión</span></p><p class="mb-0">Proyecto educativo · Diseño Web II y Front End</p></div></footer>
+ <noscript><p class="container py-3">Activá JavaScript para iniciar sesión y gestionar reservas.</p></noscript>
+</body>
+</html>
