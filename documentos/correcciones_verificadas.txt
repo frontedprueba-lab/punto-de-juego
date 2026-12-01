@@ -1,12 +1,62 @@
-CORRECCIONES VERIFICADAS
-Punto de Juego
+REVISIÓN DE LA VERSIÓN SIMPLIFICADA
 1 de diciembre de 2026
 
-1. Ingreso bloqueado durante la carga; Enter no envía datos por GET; funciona al terminar.
-2. Salir en una pestaña oculta Administración y actualiza el menú en la otra.
-3. Ingresar como cliente en otra pestaña no permite mantener el contenido de administrador.
-4. Alta y cambio de estado vuelven a comprobar la sesión antes de guardar.
+Referencia: Obligatorio_Final_Diseno_Web_II_y_Front_End.docx y material del curso
+aportado en la carpeta original. La explicación paso a paso identifica los archivos
+que respaldan las técnicas principales.
 
-También se repitió el recorrido completo de 24 grupos de comprobaciones, sin fallos.
-Sitio publicado: https://frontedprueba-lab.github.io/punto-de-juego/.
-Se repitieron los 24 grupos de comprobaciones sobre el sitio público y las seis auditorías Lighthouse Mobile dieron 100 en Accesibilidad y 100 en SEO.
+AJUSTES DE CÓDIGO
+- Búsquedas con funciones y for...of que devuelven el objeto o null.
+- Filtros con bucles, condiciones y push.
+- Comprobación de errores recorriendo los campos conocidos.
+- Validación de enteros y múltiplos con el operador resto (%).
+- Identificadores nuevos con un bucle y una comparación.
+- Condicionales if/else en lugar de operadores ternarios.
+- Selección de cancha conservada temporalmente con localStorage.
+- Espera de la reserva con Promise, setTimeout y await, como en el práctico de Fetch.
+- Se conserva la separación de lógica, componentes, código compartido y páginas
+  porque la consigna la exige y el curso trabaja esa organización.
+- Se retiraron find, filter, some, Object.keys, Array.isArray, Number.isInteger,
+  Math.max, Math.round, trim, padStart, URLSearchParams, dataset y el evento storage.
+- La agenda utiliza los siete días de la próxima semana; no agrega calendario ni
+  administración de semanas distintas.
+
+AJUSTES DE DISEÑO
+- Cabecera azul, fondo gris claro, paneles blancos y tipografía Arial.
+- Grilla, formularios, tablas y menú plegable de Bootstrap 5.3.
+- Se quitaron el símbolo de marca, las bandas decorativas y los lemas de portada.
+- Se conservó la fotografía seleccionada para el proyecto.
+- Se corrigió el ancho de la foto para evitar desbordes en celular.
+- Lighthouse detectó bajo contraste en el enlace de contacto; se oscureció el color.
+- HTML indentado y archivos separados, sin estilos ni eventos incrustados.
+
+REQUISITOS COMPROBADOS
+1. Cuatro usuarios ficticios: un administrador y tres clientes, socios y no socio.
+2. Seis canchas iniciales, dos de cada deporte.
+3. Menú por rol, nombre visible, ingreso, persistencia y salida.
+4. Contenido privado oculto para visitantes y roles incorrectos.
+5. Inicio con descripción, deportes, horarios, ubicación, contacto e imagen.
+6. Catálogo de activas, filtro, cantidad, estado de carga y error de fetch.
+7. Enlace de cliente con cancha preseleccionada; visitante hacia Ingresar.
+8. Ingreso con errores por campo y mensaje genérico para credenciales incorrectas.
+9. Reserva por día y turno, precio con recargo y descuento, confirmación tras 1,5 s.
+10. Rechazo de cancha ocupada o inactiva, simultaneidad del cliente y tercera diaria.
+11. Mis reservas, estados, cancelación, cantidad activa y total.
+12. Alta de canchas, validaciones, activación, desactivación y persistencia.
+13. Administración de reservas con nombre del cliente, filtros, suma y cancelación.
+14. Conservación de reservas al desactivar una cancha.
+15. Archivos, rutas relativas, semántica, metadatos, labels y texto alternativo.
+16. Pruebas de celular, tableta y escritorio en 320, 390, 768 y 1366 píxeles.
+17. Lógica sin DOM, componentes que devuelven elementos y código común compartido.
+18. 30 console.assert sin fallos; mínimo solicitado: ocho.
+19. 24 grupos de pruebas funcionales públicas sin errores de consola.
+20. Seis auditorías públicas Lighthouse Mobile: 100 en Accesibilidad y 100 en SEO.
+21. Carga lenta de usuarios: botón bloqueado y Enter no envía credenciales por URL.
+22. Antes de guardar se comprueba que la sesión continúe vigente.
+
+ALCANCE
+Los datos se conservan en el navegador. Cada pestaña actualiza su vista al cargar
+y después de sus propias acciones. No hay calendario, gestión de varias semanas,
+sincronización entre equipos ni garantía transaccional entre pestañas.
+La comparación se limita a los archivos aportados. No certifica clases orales,
+controles de avance, comprensión personal ni la aprobación de la defensa.
