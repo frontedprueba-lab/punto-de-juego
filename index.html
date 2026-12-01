@@ -1,40 +1,132 @@
 <!doctype html>
 <html lang="es-UY">
-<head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
- <meta name="description" content="Conocé Punto de Juego en Bella Unión. Canchas de fútbol 5, pádel y básquetbol, con reservas por hora para la próxima semana.">
- <title>Punto de Juego | Complejo deportivo en Bella Unión</title>
- <link rel="icon" href="img/icono.svg" type="image/svg+xml">
- <link rel="stylesheet" href="css/bootstrap.min.css">
- <link rel="stylesheet" href="css/estilos.css">
- <script src="js/bootstrap.bundle.min.js" defer></script>
- <script src="js/logica.js" defer></script>
- <script src="js/compartido.js" defer></script>
- <script src="js/componentes.js" defer></script>
- <script src="js/pruebas.js" defer></script>
- 
-</head>
-<body data-pagina="inicio">
- <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
- <header class="cabecera"><nav class="navbar navbar-expand-lg container" aria-label="Navegación principal">
-  <a class="navbar-brand marca" href="index.html"><span class="simbolo-marca" aria-hidden="true">P</span> Punto de Juego</a>
-  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir o cerrar el menú"><span class="navbar-toggler-icon"></span></button>
-  <div class="collapse navbar-collapse" id="menu-principal"><ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2" id="enlaces-menu"></ul></div>
- </nav></header>
- <div class="container"><p id="aviso-global" class="aviso-global" role="status"></p></div>
- <main id="contenido">
-<section class="portada"><div class="container"><div class="row align-items-center g-4 g-lg-5">
- <div class="col-lg-6"><p class="antetitulo">BELLA UNIÓN · COMPLEJO DEPORTIVO</p><h1>Tu próximo<br>partido empieza acá.</h1><p class="lead">Juntá al equipo. Elegí tu cancha.<br>Nosotros ponemos el lugar.</p><div class="d-flex gap-3 flex-wrap"><a class="btn btn-primary btn-lg" href="paginas/reservar.html">Reservar una cancha</a><a class="btn btn-outline-light btn-lg" href="paginas/canchas.html">Ver canchas</a></div><p class="detalle-portada">Fútbol 5 · Pádel · Básquetbol</p></div>
- <div class="col-lg-6"><img class="img-fluid ilustracion" src="img/complejo.jpg" width="992" height="558" alt="Cancha de césped sintético al atardecer, con un arco y torres de iluminación"></div>
-</div></div></section>
-<section class="container py-5" aria-labelledby="titulo-deportes"><p class="antetitulo">UN LUGAR PARA CADA EQUIPO</p><h2 id="titulo-deportes">Tres deportes. Las mismas ganas.</h2><div class="row g-4 mt-2">
- <div class="col-md-4"><article class="panel h-100"><span class="etiqueta">FÚTBOL 5</span><h3 class="h4 mt-3">El partido de siempre</h3><p>Cancha de césped sintético para compartir con tu equipo, de día o de noche.</p></article></div>
- <div class="col-md-4"><article class="panel h-100"><span class="etiqueta">PÁDEL</span><h3 class="h4 mt-3">Un punto más</h3><p>Armá tu pareja y disfrutá una hora de juego en nuestras canchas de pádel.</p></article></div>
- <div class="col-md-4"><article class="panel h-100"><span class="etiqueta">BÁSQUETBOL</span><h3 class="h4 mt-3">Encontrá tu equipo</h3><p>Espacio para entrenar, practicar tus tiros o jugar con amigos.</p></article></div>
-</div></section>
-<section class="franja"><div class="container py-5"><div class="row g-4"><div class="col-lg-6"><p class="antetitulo">PLANIFICÁ TU PARTIDO</p><h2>Una hora para jugar.<br>Un buen momento para compartir.</h2><p>Las reservas se realizan para la próxima semana, de lunes a domingo. Cada turno dura una hora.</p><p>Desde las 19:00 se aplica un recargo del 20 %. Si sos socio, tenés un 10 % de descuento sobre ese importe.</p></div><div class="col-lg-5 offset-lg-1"><h3 class="h5">Horario</h3><p>Todos los días de 09:00 a 23:00.<br>Último turno: 22:00 a 23:00.</p><h3 class="h5">Ubicación y contacto</h3><p>Zona deportiva de Bella Unión, Artigas, Uruguay.</p><a href="mailto:contacto@puntodejuego.example">contacto@puntodejuego.example</a><p class="small mt-3">Complejo y datos de contacto ficticios para este proyecto educativo.</p></div></div></div></section></main>
- <footer class="pie"><div class="container d-flex flex-column flex-md-row justify-content-between gap-3"><p class="mb-0 fw-bold">Punto de Juego <span class="fw-normal">· Bella Unión</span></p><p class="mb-0">Proyecto educativo · Diseño Web II y Front End</p></div></footer>
- <noscript><p class="container py-3">Activá JavaScript para iniciar sesión y gestionar reservas.</p></noscript>
-</body>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Conocé Punto de Juego en Bella Unión. Canchas de fútbol 5, pádel y básquetbol, con reservas por hora para la próxima semana.">
+        <title>
+            Punto de Juego | Complejo deportivo en Bella Unión
+        </title>
+        <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="css/bootstrap.min.css">
+        <link rel="stylesheet" href="css/estilos.css">
+        <script src="js/bootstrap.bundle.min.js" defer>
+        </script>
+        <script src="js/logica.js" defer>
+        </script>
+        <script src="js/compartido.js" defer>
+        </script>
+        <script src="js/componentes.js" defer>
+        </script>
+        <script src="js/pruebas.js" defer>
+        </script>
+    </head>
+    <body id="inicio">
+        <a class="saltar-contenido" href="#contenido">
+            Saltar al contenido
+        </a>
+        <header class="cabecera">
+            <nav class="navbar navbar-expand-lg navbar-dark container" aria-label="Navegación principal">
+                <a class="navbar-brand" href="index.html">
+                    Punto de Juego
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir o cerrar el menú">
+                    <span class="navbar-toggler-icon">
+                    </span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu-principal">
+                    <ul class="navbar-nav ms-auto align-items-lg-center" id="enlaces-menu">
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <div class="container">
+            <p id="aviso-global" class="aviso-global" role="status">
+            </p>
+        </div>
+        <main id="contenido" class="container py-4">
+            <h1>
+                Punto de Juego
+            </h1>
+            <p>
+                Complejo deportivo con canchas de fútbol 5, pádel y básquetbol en Bella Unión.
+            </p>
+            <p>
+                En este sitio podés consultar las canchas y reservar un turno para la próxima semana.
+            </p>
+            <p>
+                <a class="btn btn-primary" href="paginas/canchas.html">
+                    Ver canchas
+                </a>
+                <a class="btn btn-primary" href="paginas/reservar.html">
+                    Reservar una cancha
+                </a>
+            </p>
+            <img class="img-fluid foto-complejo" src="img/complejo.jpg" width="992" height="558" alt="Cancha de césped sintético al atardecer, con un arco y torres de iluminación">
+            <section class="mt-4">
+                <h2>
+                    Deportes disponibles
+                </h2>
+                <ul>
+                    <li>
+                        Fútbol 5
+                    </li>
+                    <li>
+                        Pádel
+                    </li>
+                    <li>
+                        Básquetbol
+                    </li>
+                </ul>
+            </section>
+            <section class="mt-4">
+                <h2>
+                    Horario y reservas
+                </h2>
+                <p>
+                    Todos los días de 09:00 a 23:00. Cada turno dura una hora y el último empieza a las 22:00.
+                </p>
+                <p>
+                    Las reservas son para la próxima semana, de lunes a domingo.
+                </p>
+                <p>
+                    Desde las 19:00 hay un recargo del 20 %. Los socios tienen un descuento del 10 % después del recargo.
+                </p>
+            </section>
+            <section class="mt-4">
+                <h2>
+                    Ubicación y contacto
+                </h2>
+                <p>
+                    Zona deportiva de Bella Unión, Artigas, Uruguay.
+                </p>
+                <p>
+                    <a href="mailto:contacto@puntodejuego.example">
+                        contacto@puntodejuego.example
+                    </a>
+                </p>
+                <p>
+                    Complejo y datos de contacto ficticios para este proyecto educativo.
+                </p>
+            </section>
+        </main>
+        <footer class="pie">
+            <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+                <p class="mb-0 fw-bold">
+                    Punto de Juego
+                    <span class="fw-normal">
+                        · Bella Unión
+                    </span>
+                </p>
+                <p class="mb-0">
+                    Proyecto educativo · Diseño Web II y Front End
+                </p>
+            </div>
+        </footer>
+        <noscript>
+            <p class="container py-3">
+                Activá JavaScript para iniciar sesión y gestionar reservas.
+            </p>
+        </noscript>
+    </body>
 </html>

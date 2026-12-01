@@ -13,12 +13,14 @@ Fernando Villanueva - REDES Y SOFTWARE CTT
 6. El sitio está publicado en https://frontedprueba-lab.github.io/punto-de-juego/.
 7. El repositorio es https://github.com/frontedprueba-lab/punto-de-juego.
 
-Bootstrap 5.3.8 está incluido localmente. No hace falta instalar Node, React ni una base de datos para utilizar el sitio. La portada utiliza una fotografía de una cancha al atardecer.
+Bootstrap 5.3.8 está incluido localmente. Para utilizar el sitio basta un navegador y Live Server en el desarrollo local. La portada utiliza una fotografía de una cancha al atardecer.
 
-Los datos iniciales se leen de datos/*.json. Las modificaciones se guardan solo en el navegador con las claves pdj_sesion, pdj_canchas y pdj_reservas. No hay servidor de datos ni sincronización entre dispositivos.
+Los datos iniciales se leen de datos/*.json. Las modificaciones se guardan solo en el navegador con las claves pdj_sesion, pdj_canchas y pdj_reservas. pdj_cancha_elegida conserva temporalmente la cancha seleccionada en el catálogo. No hay servidor de datos ni sincronización entre dispositivos.
 
 Las 30 pruebas de console.assert se ejecutan al abrir cualquier página. Revisá la consola para comprobar que no haya fallos.
 
 Las seis páginas publicadas obtuvieron 100 en Accesibilidad y 100 en SEO en Lighthouse Mobile. El PDF incluye las capturas públicas y documentos/auditorias_publicas.zip contiene los informes completos.
 
 Revisá el código y practicá las modificaciones de la guía antes de la defensa.
+
+Versión simplificada: búsquedas y filtros con funciones y bucles, diseño básico con Bootstrap y hoja propia. La agenda muestra lunes a domingo de la próxima semana; no incluye calendario ni gestión de varias semanas. Cada pestaña vuelve a leer la sesión al cargar y la comprueba antes de guardar.
