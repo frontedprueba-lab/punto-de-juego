@@ -36,7 +36,7 @@ REQUISITOS COMPROBADOS
 3. Menú por rol, nombre visible, ingreso, persistencia y salida.
 4. Contenido privado oculto para visitantes y roles incorrectos.
 5. Inicio con descripción, deportes, horarios, ubicación, contacto e imagen.
-6. Catálogo de activas, filtro, cantidad, estado de carga y error de fetch.
+6. Catálogo de activas, filtro, estado de carga y error de fetch. El contador visible se retiró por solicitud; ese punto de la consigna no se cumple.
 7. Enlace de cliente con cancha preseleccionada; visitante hacia Ingresar.
 8. Ingreso con errores por campo y mensaje genérico para credenciales incorrectas.
 9. Reserva por día y turno, precio con recargo y descuento, confirmación tras 1,5 s.
@@ -64,3 +64,8 @@ controles de avance, comprensión personal ni la aprobación de la defensa.
 ACTUALIZACIÓN SOLICITADA
 Se retiró el enlace Saltar al contenido de las seis páginas y se eliminó su estilo.
 Se conserva main y la navegación principal. Se actualizaron las auditorías públicas.
+
+AJUSTE DE TEXTOS
+Título Canchas sin lema ni cantidad visible. Ingreso con el título Ingresa tu cuenta,
+sin los dos textos introductorios ni la lista desplegable de cuentas de prueba.
+Las cuentas de demostración se conservan en el JSON y en las instrucciones.

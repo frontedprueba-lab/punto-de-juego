@@ -184,7 +184,9 @@ con un enlace a Mis reservas o Administración según el rol.
 El catálogo muestra Cargando canchas... antes de terminar de leer.
 mostrarCanchas vacía el contenedor y recorre el array.
 Agrega una tarjeta solamente si está activa y coincide con el deporte elegido,
-o si el filtro tiene valor vacío. Un contador informa cuántas agregó.
+o si el filtro tiene valor vacío. El contador interno permite detectar si la lista queda vacía.
+Por solicitud de presentación se retiró la cantidad visible de canchas, aunque la
+consigna la pide. Esa diferencia está indicada en la autoevaluación del PDF.
 crearTarjetaCancha recibe un objeto, crea los elementos y devuelve la columna.
 La página agrega esa columna con appendChild. El componente no decide el destino.
 El enlace de un cliente guarda la cancha elegida y lleva a Reservar.
