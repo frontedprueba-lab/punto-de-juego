@@ -1,21 +1,19 @@
 let canchasReserva = [];
-let semanaReserva = "";
 
 function obtenerSolicitud() {
     return {
         canchaId: Number(document.getElementById("cancha").value),
         dia: Number(document.getElementById("dia").value),
-        turno: Number(document.getElementById("turno").value),
-        semana: semanaReserva
+        turno: Number(document.getElementById("turno").value)
     };
 }
 
 function mostrarPrecio() {
     const solicitud = obtenerSolicitud();
-    const cancha = canchasReserva.find(function (item) { return item.id === solicitud.canchaId; });
+    const cancha = buscarCancha(canchasReserva, solicitud.canchaId);
     const detalle = document.getElementById("detalle-precio");
     detalle.innerHTML = "";
-    if (!cancha || solicitud.turno === 0) {
+    if (cancha === null || solicitud.turno === 0) {
         detalle.appendChild(crearTexto("p", "Elegí una cancha y un turno para conocer el precio final."));
         return;
     }
@@ -23,41 +21,47 @@ function mostrarPrecio() {
     detalle.appendChild(crearTexto("p", "Tarifa base: " + formatearPrecio(precio.base)));
     detalle.appendChild(crearTexto("p", "Recargo nocturno (20 %): " + formatearPrecio(precio.recargo)));
     detalle.appendChild(crearTexto("p", "Descuento de socio (10 %): " + formatearPrecio(precio.descuento)));
-    detalle.appendChild(crearTexto("p", "Precio final: " + formatearPrecio(precio.total), "precio-grande"));
+    detalle.appendChild(crearTexto("p", "Precio final: " + formatearPrecio(precio.total), "fw-bold"));
 }
 
 function mostrarConfirmacion(reserva, cancha) {
     const resultado = document.getElementById("resultado-reserva");
     resultado.innerHTML = "";
     resultado.appendChild(crearTexto("h2", "¡Reserva confirmada!", "h4 mensaje-exito"));
-    resultado.appendChild(crearTexto("p", cancha.nombre + " · " + obtenerFechaReserva(reserva.semana, reserva.dia) + " · " + formatearTurno(reserva.turno)));
+    resultado.appendChild(crearTexto("p", cancha.nombre + " · " + diasSemana[reserva.dia - 1] + " · " + formatearTurno(reserva.turno)));
     resultado.appendChild(crearTexto("p", "Precio final: " + formatearPrecio(reserva.precio)));
-    const enlace = crearTexto("a", "Ver mis reservas", "btn btn-outline-primary");
+    const enlace = crearTexto("a", "Ver mis reservas", "btn btn-primary");
     enlace.href = "mis-reservas.html";
     resultado.appendChild(enlace);
 }
 
-async function guardarReservaConfirmada(solicitud) {
-    exigirSesionVigente("cliente");
-    // Se releen los datos al terminar la espera, por si cambiaron en otra pestaña.
+function esperar(milisegundos) {
+    return new Promise(function (resolver) {
+        setTimeout(resolver, milisegundos);
+    });
+}
+
+async function guardarReserva(solicitud) {
+    // Se vuelve a leer para comprobar la disponibilidad después de la espera.
     canchasReserva = await cargarColeccion("canchas");
     const reservas = await cargarColeccion("reservas");
     exigirSesionVigente("cliente");
-    const errores = validarReserva(solicitud, canchasReserva, reservas, usuarioActual, obtenerProximaSemana());
-    if (Object.keys(errores).length > 0) {
-        document.getElementById("campos-reserva").disabled = false;
-    }
+    const errores = validarReserva(solicitud, canchasReserva, reservas, usuarioActual);
     mostrarErrores(errores, ["cancha", "dia", "turno"]);
-    if (Object.keys(errores).length > 0) {
+    if (hayErrores(errores, ["cancha", "dia", "turno"])) {
         document.getElementById("resultado-reserva").textContent = "La disponibilidad cambió. Revisá los campos indicados.";
         return;
     }
-    const cancha = canchasReserva.find(function (item) { return item.id === solicitud.canchaId; });
+    const cancha = buscarCancha(canchasReserva, solicitud.canchaId);
     let id = 1;
-    for (const reserva of reservas) { id = Math.max(id, reserva.id + 1); }
+    for (const reserva of reservas) {
+        if (reserva.id >= id) {
+            id = reserva.id + 1;
+        }
+    }
+    const precio = calcularPrecio(cancha.precio, solicitud.turno, usuarioActual.socio);
     const nueva = { id: id, usuario: usuarioActual.usuario, canchaId: cancha.id,
-        dia: solicitud.dia, turno: solicitud.turno, semana: solicitud.semana,
-        precio: calcularPrecio(cancha.precio, solicitud.turno, usuarioActual.socio).total, estado: "activa" };
+        dia: solicitud.dia, turno: solicitud.turno, precio: precio.total, estado: "activa" };
     reservas.push(nueva);
     guardarDatos(clavesDatos.reservas, reservas);
     mostrarConfirmacion(nueva, cancha);
@@ -68,31 +72,23 @@ async function procesarReserva(evento) {
     const resultado = document.getElementById("resultado-reserva");
     const campos = document.getElementById("campos-reserva");
     resultado.textContent = "";
-    // Se bloquea de inmediato para impedir dos envíos mientras se leen los datos.
     campos.disabled = true;
     try {
         canchasReserva = await cargarColeccion("canchas");
         const reservas = await cargarColeccion("reservas");
+        exigirSesionVigente("cliente");
         const solicitud = obtenerSolicitud();
-        const errores = validarReserva(solicitud, canchasReserva, reservas, usuarioActual, obtenerProximaSemana());
-        campos.disabled = false;
+        const errores = validarReserva(solicitud, canchasReserva, reservas, usuarioActual);
         mostrarErrores(errores, ["cancha", "dia", "turno"]);
-        if (Object.keys(errores).length > 0) { return; }
-        campos.disabled = true;
-        resultado.textContent = "Procesando reserva...";
-        // La espera de 1500 milisegundos simula el procesamiento solicitado.
-        setTimeout(async function () {
-            try {
-                await guardarReservaConfirmada(solicitud);
-            } catch (error) {
-                resultado.textContent = "No se pudo guardar la reserva. " + error.message;
-            }
-            campos.disabled = false;
-        }, 1500);
+        if (!hayErrores(errores, ["cancha", "dia", "turno"])) {
+            resultado.textContent = "Procesando reserva...";
+            await esperar(1500);
+            await guardarReserva(solicitud);
+        }
     } catch (error) {
-        campos.disabled = false;
-        resultado.textContent = "No se pudieron leer los datos. " + error.message;
+        resultado.textContent = "No se pudo guardar la reserva. " + error.message;
     }
+    campos.disabled = false;
 }
 
 function completarOpcionesReserva() {
@@ -103,26 +99,27 @@ function completarOpcionesReserva() {
         }
     }
     for (let dia = 1; dia <= 7; dia++) {
-        agregarOpcion(document.getElementById("dia"), dia, obtenerFechaReserva(semanaReserva, dia));
+        agregarOpcion(document.getElementById("dia"), dia, diasSemana[dia - 1]);
     }
     for (let turno = 9; turno <= 22; turno++) {
         agregarOpcion(document.getElementById("turno"), turno, formatearTurno(turno));
     }
-    // El enlace del catálogo lleva el identificador en la dirección, por ejemplo ?cancha=3.
-    const parametros = new URLSearchParams(window.location.search);
-    const elegida = parametros.get("cancha");
-    if (elegida && canchasReserva.some(function (cancha) { return cancha.activa && String(cancha.id) === elegida; })) {
-        selectCancha.value = elegida;
+    const elegida = leerGuardado("pdj_cancha_elegida");
+    const cancha = buscarCancha(canchasReserva, elegida);
+    if (cancha !== null && cancha.activa) {
+        selectCancha.value = cancha.id;
     }
+    localStorage.removeItem("pdj_cancha_elegida");
 }
 
 async function iniciarReservar() {
     await inicioSitio;
-    if (!comprobarAcceso("cliente")) { return; }
+    if (!comprobarAcceso("cliente")) {
+        return;
+    }
     try {
         canchasReserva = await cargarColeccion("canchas");
-        semanaReserva = obtenerProximaSemana();
-        document.getElementById("semana-reserva").textContent = "Reservas del " + obtenerFechaReserva(semanaReserva, 1) + " al " + obtenerFechaReserva(semanaReserva, 7) + ".";
+        document.getElementById("semana-reserva").textContent = "Reservas para la próxima semana, de lunes a domingo.";
         completarOpcionesReserva();
         document.getElementById("cancha").addEventListener("change", mostrarPrecio);
         document.getElementById("turno").addEventListener("change", mostrarPrecio);

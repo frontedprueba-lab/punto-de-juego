@@ -4,31 +4,41 @@ function mostrarBienvenida() {
     const resultado = document.getElementById("resultado-ingreso");
     resultado.innerHTML = "";
     resultado.appendChild(crearTexto("p", "Bienvenido/a, " + usuarioActual.nombreCompleto + ".", "mensaje-exito"));
-    const enlace = crearTexto("a", usuarioActual.rol === "cliente" ? "Ir a Mis reservas" : "Ir a Administración", "btn btn-outline-primary");
-    enlace.href = usuarioActual.rol === "cliente" ? "mis-reservas.html" : "administracion.html";
+    let texto = "Ir a Administración";
+    let destino = "administracion.html";
+    if (usuarioActual.rol === "cliente") {
+        texto = "Ir a Mis reservas";
+        destino = "mis-reservas.html";
+    }
+    const enlace = crearTexto("a", texto, "btn btn-primary");
+    enlace.href = destino;
     resultado.appendChild(enlace);
     document.getElementById("formulario-ingreso").hidden = true;
 }
 
 function procesarIngreso(evento) {
     evento.preventDefault();
-    const nombre = document.getElementById("usuario").value.trim();
+    const nombre = limpiarTexto(document.getElementById("usuario").value);
     const contrasena = document.getElementById("contrasena").value;
     const errores = {};
     const resultado = document.getElementById("resultado-ingreso");
     resultado.textContent = "";
-    if (nombre === "") { errores.usuario = "Escribí tu usuario."; }
-    if (contrasena === "") { errores.contrasena = "Escribí tu contraseña."; }
+    if (nombre === "") {
+        errores.usuario = "Escribí tu usuario.";
+    }
+    if (contrasena === "") {
+        errores.contrasena = "Escribí tu contraseña.";
+    }
     mostrarErrores(errores, ["usuario", "contrasena"]);
-    if (Object.keys(errores).length > 0) { return; }
+    if (hayErrores(errores, ["usuario", "contrasena"])) {
+        return;
+    }
     if (!ingresoHabilitado) {
         resultado.textContent = "Cargando usuarios. Esperá un momento antes de ingresar.";
         return;
     }
-    const encontrado = usuarios.find(function (usuario) {
-        return usuario.usuario === nombre && usuario.contrasena === contrasena;
-    });
-    if (!encontrado) {
+    const encontrado = buscarUsuario(usuarios, nombre);
+    if (encontrado === null || encontrado.contrasena !== contrasena) {
         resultado.className = "mensaje-error mt-3";
         resultado.textContent = "Usuario o contraseña incorrectos.";
         return;
@@ -53,8 +63,9 @@ async function iniciarIngreso() {
     ingresoHabilitado = true;
     document.getElementById("boton-ingreso").disabled = false;
     document.getElementById("resultado-ingreso").textContent = "";
-    if (usuarioActual) { mostrarBienvenida(); }
+    if (usuarioActual !== null) {
+        mostrarBienvenida();
+    }
 }
-// Se intercepta desde el comienzo, incluso si el archivo de usuarios sigue cargando.
 document.getElementById("formulario-ingreso").addEventListener("submit", procesarIngreso);
 iniciarIngreso();

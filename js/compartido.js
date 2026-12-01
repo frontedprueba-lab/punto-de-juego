@@ -1,6 +1,8 @@
-// Código compartido: sesión, navegación, archivos JSON y almacenamiento.
-const paginaActual = document.body.dataset.pagina;
-const prefijoRuta = paginaActual === "inicio" ? "" : "../";
+// Código que usan todas las páginas.
+let prefijoRuta = "../";
+if (document.getElementById("inicio") !== null) {
+    prefijoRuta = "";
+}
 const diasSemana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
 const nombresDeportes = { futbol: "Fútbol 5", padel: "Pádel", basquetbol: "Básquetbol" };
 const clavesDatos = { canchas: "pdj_canchas", reservas: "pdj_reservas", sesion: "pdj_sesion" };
@@ -16,15 +18,7 @@ function leerGuardado(clave) {
 }
 
 function guardarDatos(clave, datos) {
-    // Si falla el guardado, la página lo informa y no anuncia un éxito falso.
     localStorage.setItem(clave, JSON.stringify(datos));
-}
-
-function exigirSesionVigente(rol) {
-    const sesion = leerGuardado(clavesDatos.sesion);
-    if (!usuarioActual || !sesion || sesion.usuario !== usuarioActual.usuario || (rol && usuarioActual.rol !== rol)) {
-        throw new Error("La sesión cambió. Volvé a ingresar con una cuenta habilitada.");
-    }
 }
 
 async function leerArchivo(nombre) {
@@ -33,21 +27,16 @@ async function leerArchivo(nombre) {
         throw new Error("No se pudo leer " + nombre + ".json.");
     }
     const datos = await respuesta.json();
-    if (!Array.isArray(datos)) {
-        throw new Error("El archivo " + nombre + ".json debe contener una lista.");
-    }
     return datos;
 }
 
 async function cargarColeccion(nombre) {
     const guardados = leerGuardado(clavesDatos[nombre]);
     if (guardados !== null) {
-        if (!Array.isArray(guardados)) {
-            throw new Error("Los datos guardados de " + nombre + " no son válidos.");
-        }
         return guardados;
     }
-    return await leerArchivo(nombre);
+    const iniciales = await leerArchivo(nombre);
+    return iniciales;
 }
 
 function mostrarAvisoGlobal(texto) {
@@ -61,7 +50,7 @@ function crearEnlaceMenu(texto, ruta, pagina) {
     enlace.className = "nav-link";
     enlace.textContent = texto;
     enlace.href = prefijoRuta + ruta;
-    if (paginaActual === pagina) {
+    if (document.getElementById(pagina) !== null) {
         enlace.classList.add("active");
         enlace.setAttribute("aria-current", "page");
     }
@@ -74,7 +63,7 @@ function mostrarMenu() {
     menu.innerHTML = "";
     menu.appendChild(crearEnlaceMenu("Inicio", "index.html", "inicio"));
     menu.appendChild(crearEnlaceMenu("Canchas", "paginas/canchas.html", "canchas"));
-    if (!usuarioActual) {
+    if (usuarioActual === null) {
         menu.appendChild(crearEnlaceMenu("Ingresar", "paginas/ingresar.html", "ingresar"));
         return;
     }
@@ -93,7 +82,7 @@ function mostrarMenu() {
     const itemSalir = document.createElement("li");
     const salir = document.createElement("button");
     salir.type = "button";
-    salir.className = "btn btn-outline-primary";
+    salir.className = "btn btn-outline-light";
     salir.textContent = "Salir";
     salir.addEventListener("click", cerrarSesion);
     itemSalir.appendChild(salir);
@@ -104,21 +93,38 @@ function cerrarSesion() {
     try {
         localStorage.removeItem(clavesDatos.sesion);
         usuarioActual = null;
-        window.location.href = prefijoRuta + "index.html";
+        mostrarMenu();
+        // El enlace Inicio siempre está presente en el menú.
+        document.getElementById("aviso-global").innerHTML = "";
+        mostrarAvisoGlobal("Sesión cerrada. Podés volver a Inicio o ingresar con otra cuenta.");
+        const contenido = document.getElementById("contenido-protegido");
+        if (contenido !== null) {
+            contenido.hidden = true;
+            comprobarAcceso("");
+        }
+        const formulario = document.getElementById("formulario-ingreso");
+        if (formulario !== null) {
+            formulario.hidden = false;
+            formulario.reset();
+            document.getElementById("resultado-ingreso").innerHTML = "";
+        }
     } catch (error) {
         mostrarAvisoGlobal("No se pudo cerrar la sesión. Habilitá el almacenamiento del navegador.");
     }
 }
 
 function comprobarAcceso(rol) {
-    const permitido = usuarioActual !== null && usuarioActual.rol === rol;
+    let permitido = false;
+    if (usuarioActual !== null && usuarioActual.rol === rol) {
+        permitido = true;
+    }
     const contenido = document.getElementById("contenido-protegido");
     const aviso = document.getElementById("acceso");
     contenido.hidden = !permitido;
     aviso.innerHTML = "";
     if (!permitido) {
         const mensaje = document.createElement("p");
-        mensaje.textContent = rol === "cliente" ? "Esta página es solo para clientes." : "Esta página es solo para administradores.";
+        mensaje.textContent = "Necesitás ingresar con una cuenta habilitada para usar esta página.";
         const enlace = document.createElement("a");
         enlace.href = "ingresar.html";
         enlace.textContent = "Ingresar con una cuenta habilitada";
@@ -128,12 +134,22 @@ function comprobarAcceso(rol) {
     return permitido;
 }
 
+function exigirSesionVigente(rol) {
+    const sesion = leerGuardado(clavesDatos.sesion);
+    if (usuarioActual === null || sesion === null || sesion.usuario !== usuarioActual.usuario) {
+        throw new Error("La sesión cambió. Volvé a ingresar con una cuenta habilitada.");
+    }
+    if (rol !== "" && usuarioActual.rol !== rol) {
+        throw new Error("Esta cuenta no tiene permiso para realizar el cambio.");
+    }
+}
+
 async function iniciarSitio() {
     try {
         usuarios = await leerArchivo("usuarios");
         const sesion = leerGuardado(clavesDatos.sesion);
-        if (sesion) {
-            usuarioActual = usuarios.find(function (usuario) { return usuario.usuario === sesion.usuario; }) || null;
+        if (sesion !== null) {
+            usuarioActual = buscarUsuario(usuarios, sesion.usuario);
         }
         mostrarMenu();
         return true;
@@ -145,50 +161,32 @@ async function iniciarSitio() {
     }
 }
 
-function mostrarErrorCampo(id, mensaje) {
-    const campo = document.getElementById(id);
-    document.getElementById("error-" + id).textContent = mensaje || "";
-    campo.classList.toggle("campo-invalido", Boolean(mensaje));
-    campo.setAttribute("aria-invalid", mensaje ? "true" : "false");
-}
-
 function mostrarErrores(errores, campos) {
-    let primero = null;
     for (const id of campos) {
-        mostrarErrorCampo(id, errores[id]);
-        if (errores[id] && primero === null) {
-            primero = document.getElementById(id);
+        const campo = document.getElementById(id);
+        const mensaje = document.getElementById("error-" + id);
+        mensaje.textContent = "";
+        campo.classList.remove("campo-invalido");
+        if (errores[id]) {
+            mensaje.textContent = errores[id];
+            campo.classList.add("campo-invalido");
         }
-    }
-    if (primero) {
-        primero.focus();
     }
 }
 
 function formatearPrecio(precio) {
-    return "$ " + precio.toLocaleString("es-UY", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " UYU";
+    return "$ " + precio + " UYU";
+}
+
+function formatearHora(hora) {
+    if (hora < 10) {
+        return "0" + hora + ":00";
+    }
+    return hora + ":00";
 }
 
 function formatearTurno(turno) {
-    return String(turno).padStart(2, "0") + ":00 a " + String(turno + 1).padStart(2, "0") + ":00";
-}
-
-function obtenerFechaLocal(fecha) {
-    return fecha.getFullYear() + "-" + String(fecha.getMonth() + 1).padStart(2, "0") + "-" + String(fecha.getDate()).padStart(2, "0");
-}
-
-function obtenerProximaSemana() {
-    const fecha = new Date();
-    // getDay devuelve 0 el domingo y 1 el lunes. Siempre se avanza al lunes siguiente.
-    const avance = fecha.getDay() === 0 ? 1 : 8 - fecha.getDay();
-    fecha.setDate(fecha.getDate() + avance);
-    return obtenerFechaLocal(fecha);
-}
-
-function obtenerFechaReserva(semana, dia) {
-    const partes = semana.split("-");
-    const fecha = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]) + dia - 1);
-    return diasSemana[dia - 1] + " " + fecha.toLocaleDateString("es-UY");
+    return formatearHora(turno) + " a " + formatearHora(turno + 1);
 }
 
 function agregarOpcion(select, valor, texto) {
@@ -200,24 +198,17 @@ function agregarOpcion(select, valor, texto) {
 
 async function cancelarReserva(id) {
     const reservas = await cargarColeccion("reservas");
-    exigirSesionVigente();
-    const reserva = reservas.find(function (item) { return item.id === id; });
-    if (!reserva || reserva.estado !== "activa") {
+    exigirSesionVigente("");
+    const reserva = buscarReserva(reservas, id);
+    if (reserva === null || reserva.estado !== "activa") {
         throw new Error("La reserva ya no está activa. Recargá la página.");
     }
-    if (!usuarioActual || (usuarioActual.rol !== "administrador" && reserva.usuario !== usuarioActual.usuario)) {
+    if (usuarioActual.rol !== "administrador" && reserva.usuario !== usuarioActual.usuario) {
         throw new Error("No tenés permiso para cancelar esta reserva.");
     }
     reserva.estado = "cancelada";
     guardarDatos(clavesDatos.reservas, reservas);
 }
 
-// El evento storage avisa a las otras pestañas cuando cambia la sesión guardada.
-window.addEventListener("storage", function (evento) {
-    if (evento.key === clavesDatos.sesion || evento.key === null) {
-        window.location.reload();
-    }
-});
-
-// Los otros archivos esperan esta promesa para usar la sesión ya cargada.
+// iniciarSitio devuelve una promesa. Cada página espera su resultado con await.
 const inicioSitio = iniciarSitio();

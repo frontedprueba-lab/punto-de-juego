@@ -1,4 +1,4 @@
-// Los componentes arman y devuelven elementos. La página decide dónde agregarlos.
+// Cada componente recibe datos y devuelve el elemento armado.
 function crearTexto(etiqueta, texto, clase) {
     const elemento = document.createElement(etiqueta);
     elemento.textContent = texto;
@@ -13,20 +13,27 @@ function crearTarjetaCancha(cancha) {
     columna.className = "col-md-6 col-lg-4";
     const tarjeta = document.createElement("article");
     tarjeta.className = "panel tarjeta-cancha";
-    const banda = document.createElement("div");
-    banda.className = "banda-deporte banda-" + cancha.deporte;
-    banda.setAttribute("aria-hidden", "true");
-    tarjeta.appendChild(banda);
-    tarjeta.appendChild(crearTexto("p", nombresDeportes[cancha.deporte], "etiqueta"));
     tarjeta.appendChild(crearTexto("h2", cancha.nombre, "h4"));
-    tarjeta.appendChild(crearTexto("p", cancha.techada ? "Cancha techada" : "Cancha al aire libre", "texto-secundario"));
-    tarjeta.appendChild(crearTexto("p", formatearPrecio(cancha.precio), "precio-grande mb-0"));
-    tarjeta.appendChild(crearTexto("p", "por hora · tarifa base", "texto-secundario"));
-    const enlace = crearTexto("a", "Reservar " + cancha.nombre, "btn btn-outline-primary");
-    if (usuarioActual && usuarioActual.rol === "cliente") {
-        enlace.href = "reservar.html?cancha=" + cancha.id;
-    } else {
-        enlace.href = "ingresar.html";
+    tarjeta.appendChild(crearTexto("p", nombresDeportes[cancha.deporte]));
+    let techo = "Cancha al aire libre";
+    if (cancha.techada) {
+        techo = "Cancha techada";
+    }
+    tarjeta.appendChild(crearTexto("p", techo));
+    tarjeta.appendChild(crearTexto("p", "Precio por hora: " + formatearPrecio(cancha.precio)));
+    const enlace = crearTexto("a", "Reservar " + cancha.nombre, "btn btn-primary");
+    enlace.href = "ingresar.html";
+    if (usuarioActual !== null && usuarioActual.rol === "cliente") {
+        enlace.href = "reservar.html";
+        enlace.addEventListener("click", function (evento) {
+            try {
+                // La siguiente página lee esta selección y luego la borra.
+                guardarDatos("pdj_cancha_elegida", cancha.id);
+            } catch (error) {
+                evento.preventDefault();
+                mostrarAvisoGlobal("No se pudo guardar la cancha elegida. Habilitá el almacenamiento del navegador.");
+            }
+        });
     }
     tarjeta.appendChild(enlace);
     columna.appendChild(tarjeta);
@@ -35,28 +42,32 @@ function crearTarjetaCancha(cancha) {
 
 function crearElementoReserva(reserva, cancha, nombreCliente, alCancelar, nivelTitulo) {
     const columna = document.createElement("div");
-    columna.className = "col-md-6 col-xl-4";
+    columna.className = "col-md-6 col-lg-4";
     const tarjeta = document.createElement("article");
     tarjeta.className = "panel tarjeta-reserva";
-    tarjeta.appendChild(crearTexto(nivelTitulo, cancha ? cancha.nombre : "Cancha no disponible", "h4"));
-    if (nombreCliente) {
+    let nombreCancha = "Cancha no disponible";
+    if (cancha !== null) {
+        nombreCancha = cancha.nombre;
+    }
+    tarjeta.appendChild(crearTexto(nivelTitulo, nombreCancha, "h4"));
+    if (nombreCliente !== "") {
         tarjeta.appendChild(crearTexto("p", "Cliente: " + nombreCliente));
     }
-    tarjeta.appendChild(crearTexto("p", obtenerFechaReserva(reserva.semana, reserva.dia), "mb-1"));
-    tarjeta.appendChild(crearTexto("p", formatearTurno(reserva.turno)));
-    tarjeta.appendChild(crearTexto("p", formatearPrecio(reserva.precio), "h4"));
-    const estado = crearTexto("span", reserva.estado === "activa" ? "Activa" : "Cancelada", "estado");
+    const dia = diasSemana[reserva.dia - 1];
+    tarjeta.appendChild(crearTexto("p", dia + " · " + formatearTurno(reserva.turno)));
+    tarjeta.appendChild(crearTexto("p", "Precio: " + formatearPrecio(reserva.precio)));
+    let estado = "Activa";
     if (reserva.estado === "cancelada") {
-        estado.classList.add("estado-cancelada");
+        estado = "Cancelada";
     }
-    const parrafo = document.createElement("p");
-    parrafo.appendChild(estado);
-    tarjeta.appendChild(parrafo);
+    tarjeta.appendChild(crearTexto("p", "Estado: " + estado));
     if (reserva.estado === "activa") {
-        const boton = crearTexto("button", "Cancelar reserva", "btn btn-outline-danger mt-auto");
+        const boton = crearTexto("button", "Cancelar reserva", "btn btn-outline-danger");
         boton.type = "button";
-        boton.setAttribute("aria-label", "Cancelar reserva de " + (cancha ? cancha.nombre : "cancha") + " del " + obtenerFechaReserva(reserva.semana, reserva.dia) + " a las " + reserva.turno + ":00");
-        boton.addEventListener("click", function () { alCancelar(reserva.id); });
+        boton.setAttribute("aria-label", "Cancelar reserva de " + nombreCancha + " del " + dia + " a las " + reserva.turno + ":00");
+        boton.addEventListener("click", function () {
+            alCancelar(reserva.id);
+        });
         tarjeta.appendChild(boton);
     }
     columna.appendChild(tarjeta);

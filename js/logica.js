@@ -1,4 +1,57 @@
-// Funciones puras: reciben datos y devuelven resultados. No usan el DOM ni localStorage.
+// Estas funciones trabajan con datos. No leen ni modifican la página.
+function buscarCancha(canchas, id) {
+    for (const cancha of canchas) {
+        if (cancha.id === id) {
+            return cancha;
+        }
+    }
+    return null;
+}
+
+function buscarUsuario(usuarios, nombre) {
+    for (const usuario of usuarios) {
+        if (usuario.usuario === nombre) {
+            return usuario;
+        }
+    }
+    return null;
+}
+
+function buscarReserva(reservas, id) {
+    for (const reserva of reservas) {
+        if (reserva.id === id) {
+            return reserva;
+        }
+    }
+    return null;
+}
+
+// Quita los espacios del principio y del final usando índices y bucles.
+function limpiarTexto(texto) {
+    let primero = 0;
+    let ultimo = texto.length - 1;
+    while (primero <= ultimo && texto[primero] === " ") {
+        primero = primero + 1;
+    }
+    while (ultimo >= primero && texto[ultimo] === " ") {
+        ultimo = ultimo - 1;
+    }
+    let limpio = "";
+    for (let i = primero; i <= ultimo; i++) {
+        limpio = limpio + texto[i];
+    }
+    return limpio;
+}
+
+function hayErrores(errores, campos) {
+    for (const campo of campos) {
+        if (errores[campo]) {
+            return true;
+        }
+    }
+    return false;
+}
+
 function calcularPrecio(precioBase, turno, socio) {
     let recargo = 0;
     if (turno >= 19) {
@@ -8,32 +61,29 @@ function calcularPrecio(precioBase, turno, socio) {
     if (socio) {
         descuento = (precioBase + recargo) * 0.10;
     }
-    return { base: precioBase, recargo: recargo, descuento: descuento,
-        total: Math.round((precioBase + recargo - descuento) * 100) / 100 };
+    const total = precioBase + recargo - descuento;
+    return { base: precioBase, recargo: recargo, descuento: descuento, total: total };
 }
 
-function validarReserva(solicitud, canchas, reservas, usuario, semanaEsperada) {
+function validarReserva(solicitud, canchas, reservas, usuario) {
     const errores = {};
-    const cancha = canchas.find(function (item) { return item.id === solicitud.canchaId; });
-    if (!cancha || !cancha.activa) {
+    const cancha = buscarCancha(canchas, solicitud.canchaId);
+    if (cancha === null || !cancha.activa) {
         errores.cancha = "Elegí una cancha activa. Esta cancha no está disponible.";
     }
-    if (!Number.isInteger(solicitud.dia) || solicitud.dia < 1 || solicitud.dia > 7) {
+    if (solicitud.dia < 1 || solicitud.dia > 7 || solicitud.dia % 1 !== 0) {
         errores.dia = "Elegí un día de lunes a domingo.";
     }
-    if (solicitud.semana !== semanaEsperada) {
-        errores.dia = "Solo se puede reservar para la próxima semana. Recargá la página.";
-    }
-    if (!Number.isInteger(solicitud.turno) || solicitud.turno < 9 || solicitud.turno > 22) {
+    if (solicitud.turno < 9 || solicitud.turno > 22 || solicitud.turno % 1 !== 0) {
         errores.turno = "Elegí un turno entre las 09:00 y las 22:00.";
     }
-    if (!usuario || usuario.rol !== "cliente") {
+    if (usuario === null || usuario.rol !== "cliente") {
         errores.cancha = "Necesitás iniciar sesión como cliente para reservar.";
         return errores;
     }
     let cantidadDelDia = 0;
     for (const reserva of reservas) {
-        if (reserva.estado === "activa" && reserva.semana === solicitud.semana && reserva.dia === solicitud.dia) {
+        if (reserva.estado === "activa" && reserva.dia === solicitud.dia) {
             if (reserva.canchaId === solicitud.canchaId && reserva.turno === solicitud.turno) {
                 errores.turno = "La cancha ya está reservada en ese día y turno.";
             }
@@ -53,17 +103,19 @@ function validarReserva(solicitud, canchas, reservas, usuario, semanaEsperada) {
 
 function validarCancha(nombre, deporte, precio, canchas) {
     const errores = {};
-    if (nombre.trim() === "") {
+    const nombreLimpio = limpiarTexto(nombre);
+    if (nombreLimpio === "") {
         errores.nombre = "Escribí el nombre de la cancha.";
-    } else if (canchas.some(function (cancha) {
-        return cancha.nombre.trim().toLowerCase() === nombre.trim().toLowerCase();
-    })) {
-        errores.nombre = "Ya existe una cancha con ese nombre, incluso si está desactivada.";
     }
-    if (!["futbol", "padel", "basquetbol"].includes(deporte)) {
+    for (const cancha of canchas) {
+        if (limpiarTexto(cancha.nombre).toLowerCase() === nombreLimpio.toLowerCase()) {
+            errores.nombre = "Ya existe una cancha con ese nombre, incluso si está desactivada.";
+        }
+    }
+    if (deporte !== "futbol" && deporte !== "padel" && deporte !== "basquetbol") {
         errores.deporte = "Elegí uno de los tres deportes.";
     }
-    if (!Number.isInteger(precio) || precio <= 0 || precio % 100 !== 0) {
+    if (precio <= 0 || precio % 1 !== 0 || precio % 100 !== 0) {
         errores.precio = "El precio debe ser un entero mayor que cero y múltiplo de 100.";
     }
     return errores;

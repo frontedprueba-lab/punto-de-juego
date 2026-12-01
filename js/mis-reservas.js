@@ -12,7 +12,12 @@ async function procesarCancelacionCliente(id) {
 async function mostrarMisReservas() {
     const canchas = await cargarColeccion("canchas");
     const reservas = await cargarColeccion("reservas");
-    const propias = reservas.filter(function (reserva) { return reserva.usuario === usuarioActual.usuario; });
+    const propias = [];
+    for (const reserva of reservas) {
+        if (reserva.usuario === usuarioActual.usuario) {
+            propias.push(reserva);
+        }
+    }
     const lista = document.getElementById("lista-reservas");
     lista.innerHTML = "";
     const resumen = calcularResumen(propias);
@@ -21,7 +26,7 @@ async function mostrarMisReservas() {
         lista.appendChild(crearTexto("p", "Todavía no tenés reservas. Elegí una cancha para tu próximo partido."));
     }
     for (const reserva of propias) {
-        const cancha = canchas.find(function (item) { return item.id === reserva.canchaId; });
+        const cancha = buscarCancha(canchas, reserva.canchaId);
         lista.appendChild(crearElementoReserva(reserva, cancha, "", procesarCancelacionCliente, "h2"));
     }
 }
