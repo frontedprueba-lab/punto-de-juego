@@ -27,7 +27,7 @@ index.html: página de Inicio, en la raíz como exige la consigna.
 paginas/: canchas.html, ingresar.html, reservar.html, mis-reservas.html y administracion.html.
 css/: bootstrap.min.css y estilos.css.
 js/: Bootstrap y los archivos JavaScript escritos para el proyecto.
-img/: complejo.svg e icono.svg, ilustraciones vectoriales originales.
+img/: complejo.jpg, fotografía de una cancha al atardecer, e icono.svg, icono vectorial del sitio.
 datos/: usuarios.json, canchas.json y reservas.json.
 documentos/: informe PDF, esta explicación, guía de publicación, resultados y licencia de Bootstrap.
 
