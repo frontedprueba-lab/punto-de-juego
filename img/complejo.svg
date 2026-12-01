@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="490" viewBox="0 0 640 490" role="img" aria-labelledby="titulo descripcion">
+ <title id="titulo">Las canchas de Punto de Juego</title><desc id="descripcion">Vista ilustrada de una cancha de fútbol verde, una de pádel azul y una de básquetbol naranja.</desc>
+ <rect width="640" height="490" rx="24" fill="#23454b"/>
+ <path d="M0 80h640M0 160h640M0 240h640M0 320h640M0 400h640M80 0v490M160 0v490M240 0v490M320 0v490M400 0v490M480 0v490M560 0v490" stroke="#31565a" fill="none"/>
+ <g transform="translate(45 42) rotate(-5 165 195)">
+  <rect x="0" y="0" width="330" height="394" rx="12" fill="#a6d493"/>
+  <rect x="20" y="22" width="290" height="350" rx="2" stroke="#244e40" stroke-width="3" fill="none"/>
+  <path d="M20 197h290M104 22v56h122V22M104 372v-56h122v56M134 22v23h62V22M134 372v-23h62v23" stroke="#244e40" stroke-width="3" fill="none"/>
+  <circle cx="165" cy="197" r="48" stroke="#244e40" stroke-width="3" fill="none"/><circle cx="165" cy="197" r="5" fill="#244e40"/>
+  <circle cx="82" cy="273" r="12" fill="#fff"/><path d="m78 265 9 2 3 9-8 5-8-6z" fill="#183c3e"/>
+ </g>
+ <g transform="translate(398 54) rotate(6 96 85)"><rect width="191" height="174" rx="10" fill="#8dbdd3"/><path d="M15 15h161v144H15zM15 87h161M95 15v144M15 50h161M15 124h161" stroke="#244e64" stroke-width="2.5" fill="none"/><path d="M10 87h171" stroke="#fff" stroke-width="4"/></g>
+ <g transform="translate(398 256) rotate(6 96 85)"><rect width="191" height="174" rx="10" fill="#e9a275"/><path d="M15 15h161v144H15zM15 87h161M63 15v33h65V15M63 159v-33h65v33" stroke="#753e2c" stroke-width="2.5" fill="none"/><circle cx="95" cy="87" r="22" stroke="#753e2c" stroke-width="2.5" fill="none"/><circle cx="95" cy="30" r="5" stroke="#753e2c" stroke-width="2.5" fill="none"/><circle cx="95" cy="144" r="5" stroke="#753e2c" stroke-width="2.5" fill="none"/></g>
+ <circle cx="359" cy="441" r="22" fill="#c3efac"/><path d="m350 441 6 6 12-13" stroke="#1d4341" stroke-width="4" fill="none"/>
+</svg>
