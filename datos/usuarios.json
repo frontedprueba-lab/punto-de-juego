@@ -1,0 +1,30 @@
+[
+  {
+    "usuario": "admin",
+    "contrasena": "admin123",
+    "nombreCompleto": "Lucía Pereira",
+    "rol": "administrador",
+    "socio": false
+  },
+  {
+    "usuario": "ana",
+    "contrasena": "ana123",
+    "nombreCompleto": "Ana Silva",
+    "rol": "cliente",
+    "socio": true
+  },
+  {
+    "usuario": "bruno",
+    "contrasena": "bruno123",
+    "nombreCompleto": "Bruno Rodríguez",
+    "rol": "cliente",
+    "socio": false
+  },
+  {
+    "usuario": "carla",
+    "contrasena": "carla123",
+    "nombreCompleto": "Carla López",
+    "rol": "cliente",
+    "socio": true
+  }
+]

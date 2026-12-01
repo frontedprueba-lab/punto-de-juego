@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "nombre": "Fútbol Norte",
+    "deporte": "futbol",
+    "precio": 1000,
+    "techada": false,
+    "activa": true
+  },
+  {
+    "id": 2,
+    "nombre": "Fútbol Sur",
+    "deporte": "futbol",
+    "precio": 1200,
+    "techada": true,
+    "activa": true
+  },
+  {
+    "id": 3,
+    "nombre": "Pádel Central",
+    "deporte": "padel",
+    "precio": 800,
+    "techada": true,
+    "activa": true
+  },
+  {
+    "id": 4,
+    "nombre": "Pádel Jardín",
+    "deporte": "padel",
+    "precio": 700,
+    "techada": false,
+    "activa": true
+  },
+  {
+    "id": 5,
+    "nombre": "Básquet Principal",
+    "deporte": "basquetbol",
+    "precio": 900,
+    "techada": true,
+    "activa": true
+  },
+  {
+    "id": 6,
+    "nombre": "Básquet Abierto",
+    "deporte": "basquetbol",
+    "precio": 600,
+    "techada": false,
+    "activa": true
+  }
+]
