@@ -11,7 +11,6 @@ function mostrarCanchas() {
             cantidad = cantidad + 1;
         }
     }
-    document.getElementById("cantidad-canchas").textContent = "Se muestran " + cantidad + " canchas.";
     document.getElementById("estado-canchas").textContent = "";
     if (cantidad === 0) {
         document.getElementById("estado-canchas").textContent = "No hay canchas activas para ese deporte.";
