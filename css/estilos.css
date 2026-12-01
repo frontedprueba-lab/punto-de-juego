@@ -1,68 +1,46 @@
-/* Primero se diseña para celular; los cambios grandes van al final. */
-:root { --tinta: #132c35; --verde: #145746; --menta: #c3efac; --fondo: #f4f7f8; --borde: #d8e1e3; }
-body { font-family: Arial, Helvetica, sans-serif; color: var(--tinta); background: var(--fondo); font-size: 1rem; line-height: 1.65; }
-body { display: flex; flex-direction: column; min-height: 100vh; }
-main { flex: 1; }
-h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -.035em; }
-h1 { font-size: 2.4rem; margin-bottom: 1.25rem; }
-h2 { font-size: 1.9rem; margin-bottom: 1rem; }
-h3 { letter-spacing: -.02em; }
-a { color: #145746; text-underline-offset: .22em; }
-a:hover { color: #0a3b2e; }
-:focus-visible { outline: 3px solid #a24700; outline-offset: 4px; }
-[hidden] { display: none !important; }
-.cabecera { background: #fff; border-bottom: 1px solid var(--borde); }
-.navbar { padding-top: 1rem; padding-bottom: 1rem; }
-.marca { font-weight: 700; color: var(--tinta); font-size: 1.12rem; letter-spacing: -.04em; }
-.simbolo-marca { display: inline-flex; align-items: center; justify-content: center; width: 2.1rem; height: 2.1rem; background: var(--tinta); color: var(--menta); border-radius: 50%; margin-right: .35rem; font-style: italic; }
-.nav-link { color: #29444c; font-weight: 600; padding: .65rem .8rem !important; }
-.navbar-nav .nav-link.active { color: #124e3e; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
-.nombre-sesion { display: block; font-size: .9rem; margin: .5rem .75rem; color: #38545d; }
-.btn { border-radius: .4rem; font-weight: 700; padding: .7rem 1.1rem; min-height: 44px; }
-.btn-primary { --bs-btn-color: #fff; --bs-btn-bg: #145746; --bs-btn-border-color: #145746; --bs-btn-hover-bg: #0b4032; --bs-btn-hover-border-color: #0b4032; --bs-btn-active-bg: #0b4032; --bs-btn-active-border-color: #0b4032; --bs-btn-disabled-bg: #456e63; --bs-btn-disabled-border-color: #456e63; }
-.btn-outline-primary { --bs-btn-color: #145746; --bs-btn-border-color: #145746; --bs-btn-hover-bg: #145746; --bs-btn-hover-border-color: #145746; --bs-btn-active-bg: #145746; --bs-btn-active-border-color: #145746; }
-.portada { background: var(--tinta); color: #fff; padding: 3rem 0; }
-.portada h1 { font-size: 3rem; letter-spacing: -.055em; }
-.portada .lead { color: #dfe9eb; margin: 1.5rem 0 2rem; }
-.portada .btn-primary { --bs-btn-color: #132c35; --bs-btn-bg: #c3efac; --bs-btn-border-color: #c3efac; --bs-btn-hover-color: #132c35; --bs-btn-hover-bg: #aade8f; --bs-btn-hover-border-color: #aade8f; --bs-btn-active-color: #132c35; --bs-btn-active-bg: #aade8f; }
-.antetitulo { font-size: .8rem; font-weight: 700; letter-spacing: .14em; color: #325e52; margin-bottom: 1rem; }
-.portada .antetitulo { color: #c3efac; }
-.detalle-portada { margin: 2rem 0 0; color: #dfe9eb; }
-.ilustracion { border-radius: 1rem; width: 100%; }
-.panel { background: #fff; padding: 1.5rem; border: 1px solid var(--borde); border-radius: .7rem; }
-.etiqueta { font-size: .8rem; font-weight: 700; letter-spacing: .08em; color: #145746; }
-.franja { background: #e5eeeb; }
-.pie { border-top: 1px solid var(--borde); background: #fff; padding: 1.8rem 0; font-size: .9rem; }
-.texto-secundario { color: #4c626a; }
-.form-label { font-weight: 700; }
-.form-control, .form-select { min-height: 48px; border-color: #8c9da3; }
-.form-check-input { border-color: #71858c; }
-.error-campo { color: #a32222; margin: .25rem 0 0; font-size: .95rem; }
-.error-campo:empty, .aviso-global:empty { display: none; }
-.aviso-global { padding: .8rem 0; margin: 0; color: #a32222; }
-.campo-invalido { border: 2px solid #a32222; }
-.mensaje-error { color: #a32222; font-weight: 600; }
-.mensaje-exito { color: #145746; font-weight: 600; }
-.tarjeta-cancha, .tarjeta-reserva { height: 100%; display: flex; flex-direction: column; }
-.tarjeta-cancha .btn { margin-top: auto; align-self: flex-start; }
-.banda-deporte { height: 8px; background: #30735e; margin: -1.5rem -1.5rem 1.5rem; border-radius: .65rem .65rem 0 0; }
-.banda-padel { background: #24648c; }
-.banda-basquetbol { background: #a8541f; }
-.precio-grande { font-size: 1.8rem; font-weight: 700; letter-spacing: -.04em; }
-.estado { display: inline-block; border-radius: 1rem; padding: .15rem .7rem; font-size: .85rem; font-weight: 700; background: #e4f1e8; color: #145237; }
-.estado-cancelada { background: #f0e9e5; color: #723819; }
-.table { font-size: .95rem; }
-.table th { white-space: nowrap; }
-.table td, .table th { padding: .85rem; }
-.resumen-precio { background: #e5eeeb; }
-.saltar-contenido { position: absolute; left: -9999px; z-index: 1000; background: #fff; padding: 1rem; }
-.saltar-contenido:focus { left: 1rem; top: 1rem; }
-@media (min-width: 768px) {
- h1 { font-size: 3rem; }
- h2 { font-size: 2.3rem; }
- .ancho-filtro { max-width: 24rem; }
+/* Colores y presentación propios. La grilla y el menú son de Bootstrap. */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #212529;
+    background-color: #f4f4f4;
 }
-@media (min-width: 992px) {
- .portada { padding: 5rem 0; }
- .portada h1 { font-size: 4.4rem; }
+a {
+    color: #084298;
+}
+.cabecera {
+    background-color: #174a72;
+}
+.nombre-sesion {
+    display: block;
+    color: white;
+    padding: 8px;
+}
+.panel {
+    background-color: white;
+    border: 1px solid #adb5bd;
+    padding: 20px;
+    height: 100%;
+}
+.foto-complejo {
+    width: 100%;
+    max-width: 600px;
+}
+.pie {
+    background-color: #e2e6ea;
+    padding: 20px;
+    margin-top: 30px;
+}
+.error-campo, .mensaje-error, .aviso-global {
+    color: #a01818;
+}
+.mensaje-exito {
+    color: #14632e;
+}
+.campo-invalido {
+    border: 2px solid #a01818;
+}
+.saltar-contenido {
+    display: block;
+    padding: 8px;
+    background-color: white;
 }
