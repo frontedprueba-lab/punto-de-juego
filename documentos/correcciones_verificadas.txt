@@ -60,3 +60,7 @@ y después de sus propias acciones. No hay calendario, gestión de varias semana
 sincronización entre equipos ni garantía transaccional entre pestañas.
 La comparación se limita a los archivos aportados. No certifica clases orales,
 controles de avance, comprensión personal ni la aprobación de la defensa.
+
+ACTUALIZACIÓN SOLICITADA
+Se retiró el enlace Saltar al contenido de las seis páginas y se eliminó su estilo.
+Se conserva main y la navegación principal. Se actualizaron las auditorías públicas.
