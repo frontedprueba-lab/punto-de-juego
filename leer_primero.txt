@@ -1,26 +1,31 @@
-PUNTO DE JUEGO - OBLIGATORIO FINAL
+PUNTO DE JUEGO - NUEVA LETRA
 Fernando Villanueva - REDES Y SOFTWARE CTT
+Actualización del 1 de diciembre de 2026.
 
-1. Abrí esta carpeta proyecto con Visual Studio Code.
-2. Abrí index.html con Live Server. No lo abras con doble clic: fetch necesita HTTP.
-3. Probá estas cuentas ficticias:
-   admin / admin123 (administrador)
-   ana / ana123 (cliente socio)
-   bruno / bruno123 (cliente no socio)
-   carla / carla123 (cliente socio)
-4. Leé documentos/explicacion_paso_a_paso.txt para estudiar el código.
-5. El informe solicitado está en documentos/informe_villanueva.pdf.
-6. El sitio está publicado en https://frontedprueba-lab.github.io/punto-de-juego/.
-7. El repositorio es https://github.com/frontedprueba-lab/punto-de-juego.
+Referencia: OBLIGATORIO FINAL FINAL - Letra.pdf, cuatro páginas.
 
-Bootstrap 5.3.8 está incluido localmente. Para utilizar el sitio basta un navegador y Live Server en el desarrollo local. La portada utiliza una fotografía de una cancha al atardecer.
+1. Abrí esta carpeta con Visual Studio Code.
+2. Abrí index.html con Live Server. fetch necesita HTTP.
+3. Cuentas ficticias de demostración:
+   ana / ana123
+   bruno / bruno123
+   carla / carla123
+4. El detalle del funcionamiento está en documentos/explicacion_paso_a_paso.txt.
+5. El PDF de entrega está en documentos/informe_villanueva.pdf.
+6. Sitio: https://frontedprueba-lab.github.io/punto-de-juego/
+7. Repositorio: https://github.com/frontedprueba-lab/punto-de-juego
 
-Los datos iniciales se leen de datos/*.json. Las modificaciones se guardan solo en el navegador con las claves pdj_sesion, pdj_canchas y pdj_reservas. pdj_cancha_elegida conserva temporalmente la cancha seleccionada en el catálogo. No hay servidor de datos ni sincronización entre dispositivos.
+Cinco páginas: Inicio, Canchas, Ingresar, Reservar y Mis reservas.
+No hay Administración, socios ni descuento. Solo recargo nocturno del 20 % desde las 19.
+No hay máximo de dos reservas diarias ni espera artificial. Se evitan superposiciones de cancha y de cliente.
+El catálogo muestra la cantidad de canchas que cumple el filtro.
 
-Las 30 pruebas de console.assert se ejecutan al abrir cualquier página. Revisá la consola para comprobar que no haya fallos.
+Bootstrap 5.3.8 se incluye localmente con su licencia. Diseño básico con grilla, navbar colapsable, tarjetas, formularios y estilos propios.
+Los datos iniciales se leen de JSON con fetch, async y await. Las canchas y clientes se leen del archivo. Sesión y reservas se guardan como JSON en localStorage: pdj_sesion y pdj_reservas. pdj_cancha_elegida es temporal y se elimina al abrir Reservar.
+La clave antigua pdj_canchas ya no se utiliza. No hace falta borrar las reservas para usar la actualización. Las reservas ya confirmadas conservan su precio histórico; para repetir las pruebas desde cero usá una copia o un perfil vacío.
 
-Las seis páginas publicadas obtuvieron 100 en Accesibilidad y 100 en SEO en Lighthouse Mobile. El PDF incluye las capturas públicas y documentos/auditorias_publicas.zip contiene los informes completos.
+Las 30 pruebas de console.assert se ejecutan en todas las páginas. El mensaje final no garantiza aprobación: revisá que no haya Assertion failed ni errores.
+La agenda usa días 1 a 7 y representa una sola próxima semana; no administra fechas ni varias semanas. Los datos son locales al navegador y no se sincronizan entre dispositivos.
 
-Revisá el código y practicá las modificaciones de la guía antes de la defensa.
-
-Versión simplificada: búsquedas y filtros con funciones y bucles, diseño básico con Bootstrap y hoja propia. La agenda muestra lunes a domingo de la próxima semana; no incluye calendario ni gestión de varias semanas. Cada pestaña vuelve a leer la sesión al cargar y la comprueba antes de guardar.
+El MER se entrega por separado en la carpeta mer, fuera del proyecto web. No requiere SQL ni una base de datos instalada.
+Estudiá el tutorial y practicá modificaciones reales antes de la defensa.
