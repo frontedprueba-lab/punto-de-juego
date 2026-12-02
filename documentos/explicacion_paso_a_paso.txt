@@ -1,279 +1,540 @@
-PUNTO DE JUEGO - EXPLICACIÓN PASO A PASO
+EXPLICACIÓN DEL PROYECTO ACTUALIZADO
 Fernando Villanueva - REDES Y SOFTWARE CTT
 
-1. QUÉ PIDE EL OBLIGATORIO
-El documento Obligatorio_Final_Diseno_Web_II_y_Front_End.docx solicita un sitio
-para consultar canchas y reservar turnos. Distingue visitante, cliente y administrador.
-Pide seis páginas, Bootstrap 5.3, archivos separados, JSON leído con fetch,
-cambios en localStorage, componentes, funciones de lógica y console.assert.
-También pide publicación en GitHub Pages y un PDF con carátula, índice,
-reparto de tareas, capturas de Lighthouse y autoevaluación.
-La defensa y la entrega por la plataforma corresponden al estudiante.
+El tutorial extendido con código completo se entrega por separado.
 
-2. CÓMO ABRIR Y PROBAR
-1) Abrir la carpeta proyecto en Visual Studio Code.
-2) Abrir index.html con Live Server. Fetch necesita una dirección HTTP.
-3) Entrar a Canchas como visitante y probar el filtro por deporte.
-4) Entrar a Ingresar y usar una de las cuentas ficticias:
-   admin / admin123: administrador.
-   ana / ana123: cliente socio.
-   bruno / bruno123: cliente no socio.
-   carla / carla123: cliente socio.
-5) Probar una reserva, recargar, consultar Mis reservas y cancelarla.
-6) Probar Administración con la cuenta admin.
-El sitio publicado es https://frontedprueba-lab.github.io/punto-de-juego/.
+3 Qué exige la nueva consigna y qué tiene esta versión
 
-3. RELACIÓN CON EL MATERIAL DEL PROFESOR
-Se compararon los archivos suministrados en la carpeta del curso.
-- Funciones, parámetros y return: Front-End_Funciones_Teorico.pdf y
-  Front-End_Practico-Funciones_Conversor-de-unidades.pdf.
-- Condiciones y operadores: Front-End_Condicionales_Teorico.pdf y su práctico.
-- Bucles, contadores y acumuladores: Front-End_Bucles_Teorico.pdf y
-  Front-End_Practico-Bucles_Estadisticas-de-notas.pdf.
-- Arrays y push: Front-End_Arrays_Teorico (1).pdf y el práctico Lista de tareas.
-- Objetos y búsquedas con funciones y bucles:
-  Front-End_Objetos-y-arrays-de-objetos_Teorico.pdf, apartado 5,
-  y Front-End_Practico-Array-de-objetos_Biblioteca.pdf.
-- Crear elementos, textContent y appendChild:
-  Front-End_DOM-crear-y-eliminar-elementos_Teorico.pdf y Lista de compras.
-- Eventos, validación de campos, clases y formularios:
-  Front-End_Eventos-y-formularios_Teorico.pdf y el práctico Inscripción al comedor.
-- Fetch, async, await, promesas, setTimeout y try/catch/throw:
-  Front-End_Asincronia-promesas-y-Fetch_Teorico (1).pdf y
-  Front-End_Practico-Eventos-y-Fetch_Inscripcion-al-comedor.pdf.
-- JSON y localStorage: Front-End_LocalStorage-y-JSON_Teorico.pdf y su demo ZIP.
-- Componentes, funciones como parámetros, archivos y console.assert:
-  Front-End_Componentes-y-pruebas_Teorico (1).pdf y su demo ZIP.
-- HTML, CSS, enlaces, grilla y menú adaptable: los teóricos de Diseño Web,
-  Bootstrap y Flexbox, y Diseno-Web_Sitio-con-Bootstrap.rar.
-- Publicación: Publicacion-con-GitHub-Pages_Teorico (1).pdf.
-Estos archivos son la referencia comprobada; no permiten asegurar qué se explicó
-oralmente ni demostrar la comprensión personal del estudiante.
+La referencia actual es OBLIGATORIO FINAL FINAL - Letra.pdf, de cuatro páginas. Reemplaza la letra anterior para esta actualización.
 
-4. ORGANIZACIÓN DE ARCHIVOS
-index.html: información del complejo y enlaces.
-paginas/canchas.html: catálogo y filtro.
-paginas/ingresar.html: formulario de acceso.
-paginas/reservar.html: formulario de reserva y precio.
-paginas/mis-reservas.html: listado y cancelación del cliente.
-paginas/administracion.html: gestión de canchas y reservas.
-css/bootstrap.min.css: biblioteca solicitada en la consigna.
-css/estilos.css: colores, tipografía, bordes y espacios sencillos.
-img/complejo.jpg: fotografía de la portada elegida para el proyecto.
-img/icono.svg: icono del sitio.
-datos/usuarios.json: cuatro cuentas ficticias.
-datos/canchas.json: seis canchas iniciales, dos de cada deporte.
-datos/reservas.json: lista inicial vacía.
-js/logica.js: búsquedas, validaciones y cálculos sin usar la página.
-js/compartido.js: lectura, guardado, sesión, menú y funciones comunes.
-js/componentes.js: funciones que crean y devuelven tarjetas.
-js/canchas.js, ingresar.js, reservar.js, mis-reservas.js y administracion.js:
-recorridos particulares de cada página.
-js/pruebas.js: 30 casos independientes de los datos guardados.
-documentos/: informe PDF, esta explicación y evidencias.
+- Visitante: ve Inicio y Canchas y puede ir a Ingresar.
+- Cliente: inicia sesión, reserva, ve sus propias reservas, cancela y ve su nombre en el menú.
+- Tres clientes como mínimo en usuarios.json: usuario, contrasena y nombreCompleto. No se necesitan roles ni socios.
+- Seis canchas como mínimo: id, nombre, deporte, precio y techada; al menos una de fútbol 5, pádel y básquetbol.
+- Turnos de la próxima semana, lunes a domingo, desde las 9 hasta las 22 inclusive; duran una hora.
+- Precio: tarifa base más 20 % desde las 19:00 inclusive. No hay descuento.
+- Reglas: la cancha y el cliente no pueden tener dos reservas activas en el mismo día y turno. Se permiten más de dos en un día si están en horas diferentes.
+- Canchas: carga y errores visibles, filtro por deporte, cantidad mostrada y enlace a reservar o ingresar según sesión.
+- Ingresar: error junto a cada campo vacío, mensaje genérico si no coincide, bienvenida y enlace a Mis reservas.
+- Reservar: tres campos obligatorios, precio antes de confirmar, errores por campo, confirmación y persistencia de la reserva activa.
+- Mis reservas: solo las propias, incluidas canceladas, botón de cancelar activas, cantidad y total de activas, mensaje sin reservas.
+- Diseño: Bootstrap 5.3, adaptación a pantallas, HTML semántico, labels, contraste, title y descripción por página.
+- Archivos separados, rutas relativas, funciones compartidas, lógica sin DOM y componentes reutilizables.
+- Datos iniciales con fetch, async y await y manejo de errores; sesión y reservas en localStorage como JSON.
+- Pruebas: al menos cinco console.assert; el proyecto conserva treinta adaptados a las reglas actuales.
+- GitHub Pages y Lighthouse móvil: al menos 80 en Accesibilidad y 80 en SEO por cada una de las cinco páginas publicadas.
+- Entrega: obligatorio_villanueva.zip, enlace público y PDF con carátula, índice, reparto de tareas, Lighthouse y autoevaluación.
 
-5. DISEÑO Y HTML
-Cada página tiene head, body, header, nav, main y footer.
-El head contiene title y description propios, viewport, CSS y scripts externos.
-Los scripts llevan defer: se ejecutan cuando el HTML ya fue leído y respetan
-su orden. logica.js se carga antes de las funciones que la utilizan.
-Los formularios tienen label asociado al id de cada campo.
-Los párrafos de error se vinculan con aria-describedby. role=status permite
-anunciar mensajes. Estos atributos acompañan la accesibilidad exigida.
-Las clases container, row, col-md-6 y col-lg-4 organizan la grilla de Bootstrap.
-En celular las columnas se apilan. navbar-expand-lg permite plegar el menú.
-Bootstrap controla ese botón con data-bs-toggle y data-bs-target, como en el teórico.
-La hoja propia usa Arial, fondo gris claro, paneles blancos y cabecera azul.
-La foto tiene width:100% y max-width:600px para adaptarse al espacio disponible.
-No se necesita programar un sistema propio de grilla ni de menú.
-El código de Bootstrap es una biblioteca del curso; no hay que memorizar su archivo
-minificado. Sí hay que entender las clases utilizadas en el HTML.
+El MER es un complemento solicitado por Fernando y se entrega por separado. La nueva letra no exige crear una base de datos ni usar SQL. La agenda representa una sola próxima semana con números de día; no gestiona varias semanas ni fechas de calendario.
 
-6. LOS DATOS Y LAS VARIABLES
-Un usuario es un objeto con usuario, contrasena, nombreCompleto, rol y socio.
-Una cancha tiene id, nombre, deporte, precio, techada y activa.
-Una reserva tiene id, usuario, canchaId, dia, turno, precio y estado.
-Los días se guardan como números del 1 al 7 y se muestran con diasSemana[dia-1].
-Los turnos son números enteros del 9 al 22.
-La agenda del obligatorio ofrece lunes a domingo de la próxima semana.
-No agrega calendario, fechas concretas, archivo histórico por semana ni selección
-de semanas diferentes; esas funciones no están pedidas en la consigna.
-const se usa cuando no se reasigna la variable; let cuando su valor cambia.
-Los elementos de un array y las propiedades de un objeto const pueden modificarse.
+El material del curso permite relacionar técnicas. Esa relación no demuestra por sí sola cuándo o quién escribió un archivo. Para la defensa, estudiá el programa, hacé modificaciones reales y conservá tus avances reales.
 
-7. LÓGICA: BUSCAR Y VALIDAR
-buscarCancha recorre canchas con for...of. Si coincide el id, devuelve el objeto.
-Si termina sin coincidencia, devuelve null. buscarUsuario y buscarReserva siguen
-el mismo procedimiento, como la búsqueda de objetos del teórico.
-limpiarTexto quita espacios de los extremos usando índices, while y for.
-Primero encuentra el primer y el último carácter que no son un espacio;
-luego copia los caracteres de ese intervalo. Un texto solo de espacios queda vacío.
-hayErrores recibe el objeto de mensajes y la lista de campos que hay que revisar.
-Devuelve true si algún campo tiene un mensaje y false si ninguno lo tiene.
-Las búsquedas y filtros usan bucles y condiciones explícitas. No usan find,
-filter, some, Object.keys, funciones flecha ni operadores ternarios.
 
-8. PRECIO PASO A PASO
-calcularPrecio recibe precioBase, turno y socio.
-1) recargo empieza en 0.
-2) Si turno es 19 o mayor, recargo = precioBase * 0.20.
-3) descuento empieza en 0.
-4) Si socio es true, descuento = (precioBase + recargo) * 0.10.
-5) total = precioBase + recargo - descuento.
-6) Devuelve un objeto con base, recargo, descuento y total.
-Ejemplo: 1000, turno 20, socio: recargo 200, descuento 120, total 1080.
-Los precios de las canchas son múltiplos enteros de 100, según la consigna.
-Esta función no lee inputs ni modifica elementos; puede probarse por separado.
 
-9. REGLAS DE RESERVA
-validarReserva recibe solicitud, canchas, reservas y usuario.
-Crea errores como objeto vacío y busca la cancha elegida.
-Rechaza una cancha inexistente o inactiva, un día fuera de 1 a 7,
-un turno fuera de 9 a 22 y una cuenta que no sea cliente.
-El operador % calcula el resto: numero % 1 distinto de 0 indica que no es entero.
-Luego recorre las reservas activas del mismo día.
-- Si coincide cancha y turno, escribe el error de turno ocupado.
-- Si coincide cliente, suma 1 al contador del día.
-- Si ese cliente ya tiene el mismo turno, informa la superposición personal.
-Al terminar el bucle, si el contador es 2 o mayor, rechaza otra reserva ese día.
-Las canceladas no participan del conteo ni bloquean turnos.
-Devuelve errores. La interfaz muestra cada mensaje junto a su campo.
+4 De qué práctico sale cada idea
 
-10. CARGA Y GUARDADO
-leerArchivo arma una ruta relativa, hace await fetch y comprueba respuesta.ok.
-Si el pedido falla, throw new Error lleva el problema al catch de quien llamó.
-Después await respuesta.json convierte JSON en arrays y objetos.
-leerGuardado usa getItem y JSON.parse. Si no existe la clave, devuelve null.
-guardarDatos usa JSON.stringify y setItem.
-cargarColeccion busca primero los datos guardados; si no hay, lee el JSON inicial.
-Claves persistentes: pdj_sesion, pdj_canchas y pdj_reservas.
-La selección de una cancha usa temporalmente pdj_cancha_elegida: se lee al abrir
-Reservar y se borra con removeItem. Así se evita procesar parámetros de la URL.
-Los datos se conservan en ese navegador y ese origen. No se comparten con otro
-navegador, otro equipo ni con el servidor de GitHub.
+Esta relación se comprobó contra los archivos aportados. No asegura qué se explicó oralmente en clase. Mostrá el práctico y después una función del proyecto que utiliza la misma idea; no presentes dos problemas distintos como si fueran el mismo ejercicio.
 
-11. SESIÓN Y MENÚ
-iniciarSitio carga usuarios, lee la sesión y busca el usuario guardado.
-Se guarda el identificador; el rol y el nombre se obtienen del archivo de usuarios.
-Esta función async devuelve una promesa, guardada en inicioSitio.
-Cada página espera await inicioSitio antes de trabajar con la cuenta.
-mostrarMenu siempre agrega Inicio y Canchas. Después decide con if qué enlaces
-corresponden al visitante, cliente o administrador y muestra el nombre y Salir.
-Para las rutas relativas se comprueba si existe el elemento con id inicio.
-Las otras páginas están en paginas/ y necesitan el prefijo ../.
-comprobarAcceso oculta contenido-protegido cuando la cuenta no tiene el rol.
-En ese caso muestra un mensaje y un enlace a Ingresar.
-Salir elimina la sesión, actualiza el menú y oculta el contenido privado actual.
-En Ingresar también vuelve a mostrar y vaciar el formulario.
-No hay sincronización automática de la interfaz de otras pestañas. Al recargar
-vuelven a leer la sesión; antes de guardar se comprueba que siga siendo válida.
-El acceso es simulado como pide la consigna. Los JSON y contraseñas de prueba
-son públicos; no se trata de un sistema de cuentas para datos personales reales.
+### Registro de usuario y calculadora de promedio
 
-12. INGRESAR
-El evento submit llama a preventDefault para evitar el envío normal del formulario.
-Se revisan usuario y contraseña. Cada campo vacío recibe su propio mensaje.
-El botón está disabled mientras no terminaron de cargar los usuarios.
-El manejador del submit se registra desde el comienzo, también para la tecla Enter.
-buscarUsuario devuelve la cuenta. Se compara la contraseña con la propiedad del objeto.
-Si falla cualquiera, se muestra exactamente: Usuario o contraseña incorrectos.
-Si coincide, se guarda la sesión, se actualiza el menú y se muestra la bienvenida
-con un enlace a Mis reservas o Administración según el rol.
+Front-End_Practico-1_Registro-de-usuario.pdf y Front-End_Practico-2_Calculadora-de-promedio.pdf son el punto de partida para leer campos, guardar valores y producir una salida. En el proyecto volvés a hacer eso al leer usuario, contraseña, cancha, día y turno. Una selección entrega texto y se convierte con Number cuando se necesita un número.
 
-13. CANCHAS Y COMPONENTES
-El catálogo muestra Cargando canchas... antes de terminar de leer.
-mostrarCanchas vacía el contenedor y recorre el array.
-Agrega una tarjeta solamente si está activa y coincide con el deporte elegido,
-o si el filtro tiene valor vacío. El contador interno permite detectar si la lista queda vacía.
-Por solicitud de presentación se retiró la cantidad visible de canchas, aunque la
-consigna la pide. Esa diferencia está indicada en la autoevaluación del PDF.
-crearTarjetaCancha recibe un objeto, crea los elementos y devuelve la columna.
-La página agrega esa columna con appendChild. El componente no decide el destino.
-El enlace de un cliente guarda la cancha elegida y lleva a Reservar.
-Para visitantes y administradores lleva a Ingresar, como indica la consigna.
-Si la lectura falla, el catch informa el problema en la página.
+### Condicionales y conversor de unidades
 
-14. RESERVAR
-La página espera la sesión y comprueba que sea cliente.
-Carga canchas, agrega solo las activas, siete días y catorce turnos.
-Si hay una cancha elegida desde el catálogo, la selecciona y borra la clave temporal.
-change en cancha o turno vuelve a calcular el detalle del precio.
-Al enviar se convierten los valores de los select con Number, porque llegan como texto.
-Se leen las colecciones, se valida y se muestran los errores.
-Si la solicitud es válida, muestra Procesando reserva... y espera 1500 milisegundos.
-esperar devuelve una promesa resuelta por setTimeout, como en el práctico del comedor.
-Después se leen otra vez los datos y se vuelve a validar para no usar disponibilidad vieja.
-El id nuevo se obtiene recorriendo las reservas: si un id es igual o mayor al candidato,
-el candidato pasa a valer ese id más 1.
-Se agrega la reserva activa con push y se guarda. Se muestra cancha, día, turno y precio.
-El fieldset permanece disabled durante el proceso para impedir envíos repetidos.
-Si hay un error de lectura o guardado, se informa y se habilitan los campos otra vez.
+Front-End_Condicionales_Teorico.pdf y su práctico fundamentan los if y operadores. Front-End_Practico-Funciones_Conversor-de-unidades.pdf y Front-End_Funciones_Teorico.pdf fundamentan parámetros y return. La relación con calcularPrecio es recibir valores, elegir una fórmula con una condición y devolver un resultado, sin leer directamente el formulario.
 
-15. MIS RESERVAS
-Se arma un array vacío propias. Se recorre el total y se agregan con push
-las reservas cuyo usuario coincide con el cliente actual.
-calcularResumen cuenta activas y suma sus precios con un contador y un acumulador.
-Cada reserva se dibuja con crearElementoReserva.
-El componente recibe una función para cancelar, como en la demo de componentes.
-Solo las activas tienen botón. cancelarReserva vuelve a leer datos, comprueba
-la sesión y el permiso, cambia estado a cancelada y guarda.
-La página vuelve a dibujar lista y resumen. La cancelada queda en el historial.
+### Estadísticas de notas
 
-16. ADMINISTRACIÓN
-mostrarTablaCanchas crea filas y celdas con bucles y createElement.
-Cada fila incluye el botón Activar o Desactivar y su manejador de click.
-El alta valida nombre no vacío, duplicados sin distinguir mayúsculas,
-deporte permitido y precio entero positivo y múltiplo de 100.
-Para comprobar el múltiplo se usa precio % 100: tiene que dar 0.
-El id nuevo se calcula con un bucle igual al de las reservas.
-La cancha se agrega con push, se guarda y se actualiza la vista.
-Desactivar solo cambia activa. No borra la cancha ni sus reservas.
-Las reservas visibles se seleccionan con un bucle y dos condiciones:
-coincidir con el día y la cancha, salvo los filtros vacíos que significan todos.
-Se busca el cliente para mostrar el nombre completo y se calcula la suma de activas.
-El administrador puede cancelar cualquiera de las reservas activas.
+Front-End_Practico-Bucles_Estadisticas-de-notas.pdf y Front-End_Bucles_Teorico.pdf trabajan recorridos, contadores y acumuladores. calcularResumen recorre reservas, cuenta las activas y suma sus precios. mostrarCanchas usa un contador para informar cuántas tarjetas cumplen el filtro.
 
-17. PRUEBAS Y VERIFICACIÓN
-pruebas.js contiene 30 console.assert. Cada uno compara el resultado con lo esperado.
-No modifica localStorage. Se ejecuta al abrir cualquiera de las seis páginas.
-Incluye precios del ejemplo, bordes de horarios y días, superposiciones,
-máximo diario, canchas inactivas, cancelación, alta y resumen.
-La consigna exige al menos ocho casos; tener 30 no cambia la técnica utilizada.
-resultados_pruebas.txt resume el recorrido de la versión publicada.
-El PDF incluye las seis capturas de Lighthouse del sitio público en modo celular.
-auditorias_publicas.zip conserva los HTML y JSON originales de las auditorías.
-Las herramientas externas de revisión no son dependencias del sitio entregado.
+### Lista de tareas y biblioteca
 
-18. RECORRIDO PARA PRACTICAR LA DEFENSA
-1) Abrir logica.js y explicar la diferencia entre parámetro y argumento.
-2) Seguir a mano calcularPrecio(1000,20,true) hasta obtener 1080.
-3) Dibujar la tabla de seguimiento del bucle de validarReserva para dos reservas.
-4) Explicar por qué se vacía un contenedor antes de volver a dibujarlo.
-5) Mostrar qué función crea un elemento y cuál lo agrega al documento.
-6) Explicar por qué leerArchivo necesita dos await y qué hace el catch.
-7) Recargar luego de reservar y explicar de dónde salen los datos conservados.
-8) Mostrar que una cancelación deja libre el turno.
-9) Ingresar como admin, desactivar una cancha y comprobar que conserva sus reservas.
-10) Explicar el orden de los archivos script y las rutas ../.
-No alcanza con memorizar este texto: hay que poder seguir y modificar el código.
+Front-End_Practico-Arrays_Lista-de-tareas (1).pdf trabaja listas. En Front-End_Practico-Array-de-objetos_Biblioteca.pdf, consigna 4, se pide buscar un objeto con una función y devolverlo o devolver null. buscarCancha, buscarUsuario y buscarReserva aplican esa estructura. La consigna 5 de Biblioteca pide totales y conteos; es la misma base de calcularResumen.
 
-19. MODIFICACIONES PARA ENSAYAR
-- Cambiar un color en estilos.css.
-- Cambiar el texto de Inicio o su fotografía y el alt correspondiente.
-- Agregar una cancha inicial al JSON usando el mismo formato.
-- Cambiar el porcentaje nocturno y actualizar los resultados esperados de las pruebas.
-- Cambiar el máximo diario de reservas y comprobar el nuevo límite.
-- Agregar una propiedad a una tarjeta a partir del objeto recibido.
-- Agregar un console.assert con un caso normal y otro de error.
+### Lista de compras
 
-20. ALCANCE Y ENTREGA
-El complejo, las canchas y las cuentas son datos de demostración.
-La agenda representa una única próxima semana por días, como el formulario pedido.
-No hay un calendario ni gestión histórica de semanas. Los datos guardados permanecen
-hasta borrarlos desde las herramientas del navegador o cambiar el estado con el sitio.
-Cada pestaña actualiza su vista al cargar y después de sus propias acciones.
-Antes de guardar una reserva se comprueba nuevamente la disponibilidad.
-No hay garantía transaccional si varias pestañas confirman exactamente al mismo tiempo.
-El ZIP debe contener la carpeta proyecto con los mismos archivos publicados.
-El informe incluye la autoevaluación y las evidencias de la versión final.
-La aceptación académica, controles de avance y defensa corresponden al docente.
+Front-End_Practico-DOM_Lista-de-compras.pdf pide crear elementos, agregar botones y escuchar clics. Sus consignas 4 a 6 se relacionan con crear una tarjeta y su botón de cancelar. document.createElement crea; textContent completa; appendChild incorpora el elemento a otro. El proyecto conserva el registro cancelado y cambia su estado en lugar de borrarlo, porque así lo pide el obligatorio.
+
+### Inscripción a talleres
+
+Front-End_Practico-Repaso_Inscripcion-a-talleres.pdf, consignas 6 a 10, integra componentes, listas, conteos y eventos. crearItem recibe una inscripción y devuelve un li; crearTarjetaCancha recibe una cancha y devuelve una columna con un article. El dato cambia, pero la separación entre construir y agregar es la misma.
+
+### Inscripción al comedor
+
+Front-End_Practico-Eventos-y-Fetch_Inscripcion-al-comedor.pdf trabaja submit, preventDefault y mensajes junto a los campos en las consignas 3 a 5. Las consignas 6 a 8 trabajan una promesa con setTimeout, async, await, fetch y try/catch. Se relacionan con procesarIngreso, leerArchivo y procesarReserva. La nueva letra no pide simular una demora: el proyecto usa las promesas de fetch y no agrega setTimeout.
+
+### Almacenamiento y componentes
+
+Front-End_LocalStorage-y-JSON_Teorico.pdf y Front-End_Demo_LocalStorage-y-JSON.zip respaldan getItem, setItem, removeItem, JSON.parse y JSON.stringify. Front-End_Componentes-y-pruebas_Teorico (1).pdf y Front-End_Demo_Componentes-y-pruebas.zip respaldan funciones que devuelven elementos, funciones como parámetros, separación de archivos y console.assert.
+
+### Diseño y publicación
+
+Diseno-Web_Teorico-acumulado.pdf, los prácticos de CSS y los teóricos de Vínculos, Flexbox y Bootstrap son las referencias de estructura, rutas, cascada y grilla. Publicacion-con-GitHub-Pages_Teorico (1).pdf es la referencia de publicación del curso. El manual complementa los menús actuales con documentación oficial, sin agregar un framework al proyecto.
+
+
+
+9 Escribir y entender los JSON
+
+Para abrir un JSON en VS Code, seleccioná la carpeta datos en el Explorer y hacé clic en el archivo. En Windows también podés usar clic derecho, Abrir con, Visual Studio Code o Bloc de notas. No hace falta importarlo a Word ni subirlo a una base de datos.
+
+usuarios.json es un array de tres clientes ficticios. Cada objeto tiene usuario, contrasena y nombreCompleto, todos textos. No agregues rol ni socio: pertenecían a la letra anterior. Estas cuentas no son las credenciales de GitHub.
+
+canchas.json es otro array. id es un número único; nombre identifica la cancha; deporte usa futbol, padel o basquetbol; precio es un número positivo por hora; techada es un booleano. Los ejemplos elegidos usan importes enteros. La nueva letra no impone múltiplos de 100 ni estado activa para las canchas. La interfaz usa nombresDeportes para mostrar tildes y mayúsculas a partir de esos valores internos.
+
+reservas.json contiene inicialmente []. Se mantiene vacío en el archivo porque las reservas de las pruebas se guardan en el navegador. Una reserva generada tiene id, usuario, canchaId, dia, turno, precio y estado. canchaId relaciona la reserva con el id de una cancha; usuario la relaciona con la cuenta.
+
+```json
+{
+  "id": 1,
+  "usuario": "ana",
+  "canchaId": 1,
+  "dia": 1,
+  "turno": 20,
+  "precio": 1200,
+  "estado": "activa"
+}
+```
+
+Este objeto es un ejemplo de lo que se guarda después de reservar, no el contenido inicial que debés poner en reservas.json. El día 1 significa lunes; el turno 20 significa 20:00 a 21:00. El estado cambia a cancelada cuando se cancela; el objeto no se elimina.
+
+En JSON las propiedades y los textos llevan comillas dobles. Entre propiedades y objetos hay comas; después del último no hay coma final. Los booleanos no van entre comillas. No se escriben comentarios // en un archivo JSON. Las llaves encierran un objeto y los corchetes la lista de objetos.
+
+canchas.json se vuelve a leer del archivo. Si no ves una modificación guardada, comprobá que editaste el archivo de la carpeta servida y recargá sin caché con Ctrl+F5. Solo las reservas tienen prioridad de lo guardado en localStorage.
+
+
+
+12 La lógica antes de la pantalla
+
+logica.js concentra cálculos y validaciones. Las funciones reciben datos y devuelven resultados sin leer ni modificar el HTML. Esto permite probarlas con objetos pequeños.
+
+buscarCancha recorre canchas con for...of y compara el id. Devuelve el objeto encontrado o null después del bucle. Es el patrón de buscarPorTitulo del práctico Biblioteca.
+
+calcularPrecio recibe precioBase y turno. Con 1000 y 20: recargo empieza en 0, el if detecta 20 >= 19 y calcula 1000 * 0.20 = 200; total vale 1000 + 200 = 1200. Con 1500 y 19 devuelve 1800; con 1000 y 10 devuelve 1000. No recibe socio ni calcula descuento.
+
+validarReserva crea errores, comprueba la cancha existente, día entre 1 y 7 y turno entre 9 y 22, ambos enteros. Rechaza un visitante. Recorre reservas activas del día: si coinciden cancha y turno, informa ocupación; si coinciden cliente y turno, informa superposición personal. No hay un máximo diario. El return errores se escribe después del bucle para revisar toda la lista.
+
+calcularResumen recorre una lista, suma 1 por cada activa y acumula su precio. Una cancelada permanece en la lista pero no se cobra. Es el contador y acumulador de Estadísticas de notas aplicado a reservas.
+
+
+
+13 Leer datos y conservar cambios
+
+compartido.js reúne lo utilizado por varias páginas. La primera variable es prefijoRuta. Si existe el elemento con id inicio, la ruta parte de la raíz de la carpeta del sitio; en las otras páginas se necesita ../. La comprobación no examina el título de la pestaña: examina un id del HTML.
+
+El fragmento siguiente pertenece al interior de leerArchivo, una función async. Para escribir el archivo usá su versión completa del anexo; no pegues este fragmento suelto como si fuera todo compartido.js.
+
+```javascript
+const respuesta = await fetch(prefijoRuta + "datos/" + nombre + ".json");
+if (!respuesta.ok) {
+    throw new Error("No se pudo leer " + nombre + ".json.");
+}
+const datos = await respuesta.json();
+return datos;
+```
+
+fetch pide el archivo y devuelve una promesa. await espera el resultado dentro de la función async. respuesta.ok comprueba si el pedido fue exitoso. respuesta.json también devuelve una promesa: leer el cuerpo y convertirlo en datos es un segundo paso. Por eso aparecen dos await.
+
+try intenta ejecutar su bloque; catch recibe el error si algo falló. throw new Error crea un error propio. Un 404 significa archivo no encontrado. El código de lectura transforma ese fallo en un mensaje entendible; no finge que encontró una lista vacía.
+
+JSON.stringify convierte datos a texto. JSON.parse convierte ese texto nuevamente en datos. localStorage solo guarda pares de clave y texto; no conserva directamente un objeto de JavaScript.
+
+```javascript
+const ejemplo = { usuario: "ana" };
+const texto = JSON.stringify(ejemplo);
+const recuperado = JSON.parse(texto);
+console.log(recuperado.usuario);
+```
+
+Este ejercicio muestra ana. Si lo escribís en la consola no cambia las reservas del proyecto. No confundas el nombre de la clave pdj_sesion con el nombre de una variable: es el identificador de la entrada guardada.
+
+cargarColeccion consulta leerGuardado solo para reservas. Si encontró datos, devuelve esos datos; si no, lee el JSON inicial. Las canchas se leen siempre del archivo. No guarda automáticamente una copia inicial: la primera modificación será la que escriba la colección en localStorage.
+
+Las claves persistentes son pdj_sesion y pdj_reservas. pdj_cancha_elegida es temporal: el enlace de una tarjeta la escribe y Reservar la lee y la borra. Así se elige una cancha antes de llegar al formulario, sin procesar parámetros de la URL.
+
+La persistencia depende del navegador, el perfil y el origen. Otro navegador no ve las reservas de este. Cambiar de localhost a 127.0.0.1, de puerto o de sitio público también puede cambiar el almacenamiento observado. No concluyas que se perdió un archivo JSON por no encontrar una reserva en otro origen.
+
+
+
+14 Construir la sesión y el menú
+
+usuarios empieza como array vacío y usuarioActual como null. iniciarSitio carga usuarios.json, lee la sesión y busca la cuenta guardada por su nombre de usuario. El nombre completo se obtiene de usuarios.json. La sesión solo guarda el nombre de usuario; no hay un campo rol en esta versión.
+
+```javascript
+const inicioSitio = iniciarSitio();
+```
+
+Esta línea ejecuta iniciarSitio y conserva su promesa. No guarda todavía true, porque la lectura puede seguir pendiente. En cada archivo particular aparece await inicioSitio antes de consultar el usuario. defer conserva el orden de ejecución de los scripts, pero no obliga a que una solicitud de red haya terminado antes del siguiente archivo: por eso también se necesita esa espera.
+
+mostrarMenu vacía la lista anterior y crea enlaces con crearEnlaceMenu. Agrega siempre Inicio y Canchas. Si usuarioActual es null, agrega Ingresar y termina con return. Si existe una cuenta, agrega Reservar, Mis reservas, su nombre y el botón Salir. Todas las cuentas del archivo son clientes.
+
+crearEnlaceMenu devuelve un li con un a adentro. El llamador lo agrega con appendChild. Comprueba el id del body para marcar el enlace activo. La misma función sirve en las cinco páginas porque utiliza prefijoRuta para componer el destino.
+
+comprobarAcceso no recibe parámetros. Comprueba si usuarioActual es distinto de null y decide si muestra contenido-protegido. Sin sesión, crea un mensaje y un enlace a Ingresar. Cada página privada realiza esta comprobación porque una persona puede escribir su URL manualmente.
+
+cerrarSesion elimina pdj_sesion, pone usuarioActual en null y vuelve a dibujar el menú. Si está en una página privada, oculta el contenido. Si está en Ingresar, vuelve a mostrar y vaciar el formulario. No borra reservas ni canchas al salir.
+
+exigirSesionVigente comprueba la sesión guardada antes de escribir cambios. Evita que una página ya abierta siga guardando con una cuenta que dejó de ser la actual. Cada pestaña vuelve a leer la sesión al cargar; no hay un mecanismo que actualice automáticamente el contenido visible de otras pestañas.
+
+Esta protección cumple el ejercicio de acceso simulado en el navegador. No convierte las contraseñas del JSON en datos secretos: una aplicación real necesitaría un servidor y otro sistema de autenticación. En la defensa describí el alcance solicitado, sin prometer seguridad de un sistema real.
+
+
+
+15 Fabricar las tarjetas con componentes
+
+Un componente es una función que recibe datos y devuelve un elemento armado. El llamador decide en qué lista insertarlo con appendChild. crearTexto recibe etiqueta, texto y una clase opcional; crea el elemento, asigna textContent y devuelve el resultado.
+
+```javascript
+const contenedor = document.getElementById("lista-canchas");
+const parrafo = crearTexto("p", "Precio por hora: $ 1000 UYU");
+contenedor.appendChild(parrafo);
+```
+
+Este ejemplo se puede probar en la consola de Canchas. Primero obtiene un elemento existente y después agrega un párrafo temporal. Recargar lo elimina. textContent escribe texto; no interpreta el contenido como código HTML.
+
+crearTarjetaCancha recibe cancha. Crea una columna de Bootstrap y un article con las clases card, panel y tarjeta-cancha. Agrega h2 con nombre y párrafos con deporte, techo y precio. El enlace va a Ingresar sin sesión y a Reservar con sesión. En ese último caso, guarda temporalmente el id para preseleccionarlo en la página siguiente.
+
+crearElementoReserva recibe reserva, cancha y alCancelar. Crea una columna y un article con card, panel y tarjeta-reserva. Muestra nombre, día, turno, precio y estado. Solo agrega botón cuando la reserva está activa. El evento click llama a alCancelar con el id. Mis reservas le pasa procesarCancelacionCliente. Si está cancelada, la tarjeta muestra su estado y no tiene botón.
+
+El componente devuelve la columna con su tarjeta adentro. No lee archivos ni guarda datos. Las funciones de la página se encargan de cargar la lista, buscar la cancha y decidir dónde insertar cada elemento. No hay un componente adicional para Administración porque esa página se retiró.
+
+
+
+16 Resolver Canchas
+
+Abrí paginas/canchas.html y js/canchas.js. estado-canchas contiene Cargando canchas... desde el HTML. iniciarCanchas espera inicioSitio y carga canchas con fetch por medio de cargarColeccion. Si falla, escribe un mensaje claro en la página.
+
+mostrarCanchas lee filtro-deporte, vacía lista-canchas y recorre todas las canchas. Si filtro es vacío o cancha.deporte coincide, agrega crearTarjetaCancha(cancha) y suma uno a cantidad. Al terminar, escribe Canchas mostradas: y el número en cantidad-canchas. Si es cero, muestra que no hay canchas para ese deporte.
+
+El HTML y JS se conectan por sus ids. cantidad-canchas debe existir antes de que JS intente escribirlo. El evento change del select vuelve a llamar a mostrarCanchas.
+
+Comprobá seis tarjetas y cantidad 6 al inicio; Pádel debe dar dos y cantidad 2. Cada tarjeta muestra nombre, deporte, precio y si es techada. El enlace lleva a Ingresar sin sesión y a Reservar con sesión.
+
+
+
+17 Resolver Ingresar
+
+El HTML actual tiene el título Ingresa tu cuenta y el formulario con usuario y contraseña. No muestra un bloque de cuentas de prueba. Para practicar, las credenciales están en leer_primero.txt y usuarios.json.
+
+El botón empieza disabled. ingresoHabilitado empieza false. El evento submit se registra inmediatamente, antes de terminar la carga de usuarios. Así Enter tampoco envía un formulario normal mientras todavía se están leyendo datos.
+
+procesarIngreso llama primero a preventDefault. Lee y limpia el nombre de usuario y lee la contraseña sin modificarla. Crea errores, revisa cada campo vacío y muestra sus mensajes. Si hay errores, return corta el intento.
+
+Si la carga no terminó, informa que hay que esperar. Después busca el nombre con buscarUsuario. Si no existe o la contraseña no coincide, escribe exactamente Usuario o contraseña incorrectos. No informa cuál de los dos datos fue el que falló.
+
+Cuando coincide, guarda { usuario: encontrado.usuario } en pdj_sesion, asigna usuarioActual, vacía el campo de contraseña, actualiza el menú y llama a mostrarBienvenida. El catch informa si no pudo guardar la sesión.
+
+mostrarBienvenida arma el texto con nombre completo y un enlace a Mis reservas. También oculta el formulario. iniciarIngreso espera la promesa compartida, habilita el botón si la carga salió bien y muestra directamente la bienvenida si ya había sesión.
+
+Hacé tres pruebas separadas: campos vacíos, ana con una contraseña incorrecta, y ana con ana123. Después recargá: la sesión debe conservarse. No confundas la cuenta de demostración ana con la cuenta frontedprueba-lab de GitHub.
+
+
+
+18 Resolver Reservar
+
+Abrí paginas/reservar.html y js/reservar.js. Los ids cancha, dia y turno conectan los select con obtenerSolicitud. campos-reserva permite deshabilitar el grupo durante el guardado. resultado-reserva muestra confirmación o fallo.
+
+iniciarReservar espera inicioSitio y usa comprobarAcceso. Sin cliente, termina con return. Con cliente, carga canchas y completa opciones. completarOpcionesReserva agrega las canchas del JSON; un for de 1 a 7 arma los días y otro de 9 a 22 arma los turnos. diasSemana[dia-1] convierte el día 1 en posición 0 del array.
+
+obtenerSolicitud usa Number para convertir los value del formulario. mostrarPrecio busca la cancha y llama a calcularPrecio con precio y turno. Dibuja base, recargo nocturno y precio final. No necesita elegir el día para informar el precio.
+
+procesarReserva recibe submit, hace preventDefault, deshabilita el fieldset y vuelve a leer datos. exigirSesionVigente comprueba que siga iniciada la misma cuenta. validarReserva devuelve errores por campo y mostrarErrores los representa. Si todo es válido llama a guardarReserva. No hay espera artificial ni Promise creada con setTimeout.
+
+guardarReserva vuelve a consultar disponibilidad antes de guardar. Busca el próximo id con un bucle: empieza en 1 y, cuando encuentra un id mayor o igual, pasa a ese id más 1. Calcula el importe y crea el objeto con id, usuario, canchaId, dia, turno, precio y estado activa. Lo agrega a reservas, lo guarda como JSON en localStorage y muestraConfirmacion dibuja el resumen. Un error llega al catch y no debe mostrar confirmación.
+
+### Seguir una reserva a mano
+
+1. Ingresá como ana.
+2. Elegí Fútbol Norte, lunes y turno 20.
+3. obtenerSolicitud devuelve { canchaId: 1, dia: 1, turno: 20 }.
+4. calcularPrecio recibe 1000 y 20; devuelve base 1000, recargo 200, total 1200.
+5. validarReserva revisa disponibilidad y simultaneidad; devuelve {} si está libre.
+6. guardarReserva agrega el objeto con estado activa y precio 1200.
+7. guardarDatos convierte el array a texto JSON y lo escribe bajo pdj_reservas.
+8. La confirmación muestra lunes, 20:00 a 21:00 y $ 1200 UYU.
+9. Al recargar, se recuperan la sesión y la reserva del navegador.
+
+Los campos vuelven a habilitarse al terminar. Una misma cuenta puede reservar a las 10, 11 y 12 de un mismo día: son turnos distintos y la nueva letra lo permite.
+
+
+
+19 Resolver Mis reservas
+
+mostrarMisReservas carga canchas y reservas. Crea propias como array vacío y recorre todas las reservas. Agrega con push solo las del usuario actual. Esto es un filtro escrito con bucle y condición, sin un método especial de filtrado.
+
+calcularResumen suma y cuenta solo activas. La lista de propias, en cambio, también incluye canceladas para mostrar su estado. Por eso la cantidad de tarjetas puede ser mayor que la cantidad de reservas activas del resumen.
+
+Para cada reserva se busca la cancha por id y se llama al componente. procesarCancelacionCliente recibe el id del clic, llama a cancelarReserva, vuelve a dibujar la lista y muestra la confirmación. cancelarReserva cambia estado a cancelada y conserva el registro.
+
+Si ana cancela su reserva de Fútbol Norte del lunes a las 20, otra persona puede reservar ese mismo turno. Además baja el conteo de activas del día de ana y su total a pagar. Cancelar no debe eliminar reservas de otros clientes ni modificar el precio histórico de la reserva.
+
+iniciarMisReservas comprueba la sesión antes de mostrar la colección. Si el cliente no tiene ninguna, se muestra el mensaje correspondiente. Un visitante que escribe la URL no ve las tarjetas privadas.
+
+
+
+20 Entender el MER separado y sus datos
+
+MER significa Modelo Entidad Relación. Describe los datos del problema y cómo se relacionan, antes de pensar en pantallas.
+
+Cliente tiene usuario, contrasena y nombreCompleto. usuario identifica cada cuenta. Cancha tiene id, nombre, deporte, precio y techada. Reserva tiene id, dia, turno, precio y estado, y se relaciona con un cliente y una cancha.
+
+Un cliente puede tener cero o muchas reservas. Cada reserva corresponde a un solo cliente. Una cancha puede tener cero o muchas reservas. Cada reserva corresponde a una sola cancha. Por eso hay dos relaciones uno a muchos.
+
+En los JSON, reserva.usuario identifica al cliente y reserva.canchaId identifica la cancha. No copies el nombre completo y los datos de toda la cancha dentro de cada reserva: los buscás cuando hace falta mostrarlos. reserva.precio guarda el importe acordado, aunque la tarifa de la cancha cambiara después.
+
+La simultaneidad es una restricción adicional: entre reservas activas, no se repite canchaId + dia + turno ni usuario + dia + turno. Las canceladas no bloquean. No se debe declarar una unicidad que prohíba reutilizar un turno cancelado.
+
+El MER separado incluye el diagrama, el diccionario y un ejemplo. No hay una base de datos SQL en este sitio. El modelo explica los objetos JSON y localStorage; no implica que se haya instalado un servidor. El visitante y la sesión no son entidades del negocio: el visitante es una situación sin ingreso y la sesión es un dato técnico de acceso.
+
+
+
+21 Ensamblar y abrir el sitio completo
+
+Todos los scripts tienen defer y se enlazan en el head. En cada página se conserva este orden: Bootstrap, logica, compartido, componentes, pruebas y el archivo particular de esa página. Inicio no necesita un archivo particular.
+
+```html
+<script src="../js/bootstrap.bundle.min.js" defer></script>
+<script src="../js/logica.js" defer></script>
+<script src="../js/compartido.js" defer></script>
+<script src="../js/componentes.js" defer></script>
+<script src="../js/pruebas.js" defer></script>
+<script src="../js/reservar.js" defer></script>
+```
+
+Este ejemplo corresponde a paginas/reservar.html. En Inicio se quita ../ de las rutas. Si pruebas.js se carga antes de logica.js, sus llamadas no encuentran las funciones. Si el archivo particular aparece antes del compartido, no tiene disponibles sus variables.
+
+En la demostración del profesor las pruebas pueden aparecer últimas. La regla que importa es cargar antes lo que se utiliza: aquí pruebas.js solo prueba funciones de logica.js, ya disponible, y no depende de que el archivo particular haya terminado ni de que lleguen los JSON.
+
+1. En VS Code, abrí la carpeta exterior de práctica que contiene index.html.
+2. Guardá todos los archivos. Abrí index.html.
+3. Clic derecho sobre el archivo, Open with Live Server; o presioná Go Live en la barra de estado. Referencia E4.
+4. Verificá que la dirección comience con http:// y no con file://. El puerto que elija tu instalación puede variar.
+5. Abrí Canchas y esperá la carga. Probá un filtro y luego Ingresar.
+6. Si aparece un error, abrí la consola y corregí el primero antes de seguir probando otros botones.
+
+Un servidor local solo sirve los archivos desde tu computadora. No publica el sitio en internet ni recibe reservas como un servidor de negocio. Si cerrás Live Server, esa dirección local deja de servir la copia.
+
+
+
+23 Ejecutar las pruebas automáticas
+
+pruebas.js declara ejecutarPruebas y la llama al final. Cada página carga ese archivo. Sus datos son objetos independientes; no guarda ni cancela reservas del navegador.
+
+```javascript
+console.assert(calcularPrecio(1000, 20).total === 1200,
+    "El turno nocturno debe costar 1200");
+```
+
+console.assert recibe una condición y un mensaje. Si la condición es verdadera, no emite un fallo. Si es falsa, aparece un aviso de Assertion failed. El console.log final de 30 pruebas ejecutadas no significa que todas aprobaron: también tenés que comprobar que no haya fallos antes de él.
+
+1. Abrí Inicio con Live Server.
+2. Abrí Console y recargá la página.
+3. Buscá el mensaje de 30 pruebas y comprobá que no aparezca Assertion failed.
+4. Hacé lo mismo con las otras cinco páginas. Un error de JavaScript de otra parte también debe investigarse.
+5. En una copia, cambiá temporalmente un resultado esperado de 1200 a 999 y recargá para ver cómo se presenta un fallo.
+6. Deshacé esa modificación y verificá que vuelva a pasar. No entregues la prueba alterada.
+
+En los casos con !hayErrores se espera que el objeto de mensajes esté vacío para los campos indicados. En los casos con .turno !== undefined se espera que exista un mensaje de turno. No se comprueba una cadena exacta en todos los casos, sino si la regla detectó el problema.
+
+Las pruebas 1 a 6 cubren precios; 7 a 26 reglas, límites y campos de reserva; 27 a 30 resúmenes. El caso 10 verifica expresamente que se acepta una tercera reserva en otro turno del día. El anexo trae los 30 casos exactos. Estudiá al menos uno normal, uno de límite y uno de error por tema.
+
+
+
+24 Pruebas manuales reproducibles
+
+Usá una copia con los datos iniciales y sin cambios guardados. Para repetir desde cero, borrá solamente pdj_sesion, pdj_reservas y pdj_cancha_elegida en el origen de práctica.
+
+### Visitante e ingreso
+
+1. Abrí Inicio. Menú esperado: Inicio, Canchas, Ingresar.
+2. Entrá directamente a paginas/reservar.html y paginas/mis-reservas.html. Esperado: contenido privado oculto, mensaje y enlace a Ingresar.
+3. En Canchas comprobá seis tarjetas, cantidad 6 y filtro Pádel con dos tarjetas y cantidad 2. El enlace de tarjeta debe ir a Ingresar sin sesión.
+4. Enviá Ingresar vacío. Esperado: mensaje junto a ambos campos. Solo usuario vacío debe marcar usuario; solo contraseña vacía debe marcar contraseña.
+5. Probá un usuario inexistente y luego ana con contraseña incorrecta. Ambos deben mostrar Usuario o contraseña incorrectos.
+6. Ingresá ana / ana123. Esperado: bienvenida con Ana Silva, menú de cliente, nombre, Salir y enlace a Mis reservas. Recargá: la sesión permanece.
+
+### Reservar y cancelar
+
+1. Con ana, abrí Reservar y enviá sin elegir nada. Esperado: errores junto a cancha, día y turno, sin reserva guardada.
+2. Elegí Fútbol Norte y turno 20. Esperado: base 1000, recargo 200, total 1200, incluso antes de elegir día.
+3. Elegí lunes y confirmá. Esperado: resumen con cancha, día, turno y precio; localStorage conserva una reserva activa. Recargá: sigue guardada.
+4. Intentá la misma cancha, día y turno. Esperado: error junto a turno.
+5. Intentá Fútbol Sur el lunes a las 20. Esperado: error porque ana ya tiene otra cancha en ese turno.
+6. Reservá Fútbol Sur el lunes a las 21. Esperado: 1440. Reservá Pádel Central el lunes a las 22. Esperado: 960. La tercera se acepta.
+7. Abrí Mis reservas. Esperado: tres activas y total 3600, porque 1200 + 1440 + 960 = 3600.
+8. Cancelá Fútbol Norte. Esperado: la tarjeta queda Cancelada, dos activas y total 2400. Recargá: sigue cancelada.
+9. Salí. Esperado: menú visitante y contenido privado oculto. Ingresá bruno / bruno123.
+10. Abrí Mis reservas. Esperado: no muestra reservas de ana y avisa que no tenés reservas.
+11. Reservá Fútbol Norte el lunes a las 20. Esperado: se acepta porque ana lo canceló. Intentá Fútbol Sur el lunes a las 21: se rechaza porque sigue ocupado.
+12. Volvé a ana. Esperado: conserva sus tres tarjetas y estados; la reserva de bruno no aparece.
+
+### Pantallas y errores de carga
+
+1. Probá anchos 320, 390, 768 y 1366. Revisá imagen, campos, tarjetas y menú sin desplazamiento horizontal. Abrí y cerrá el menú colapsado con clic y con teclado.
+2. Navegá con Tab. Cada campo debe tener nombre y cada botón debe poder activarse.
+3. En una copia, renombrá temporalmente datos/canchas.json, recargá Canchas y comprobá el mensaje. Restaurá el nombre al terminar.
+4. En una copia, rompé temporalmente la sintaxis del JSON. Esperado: mensaje de error, sin pantalla engañosa de éxito. Restaurá el archivo.
+5. Con DevTools y red lenta, observá Cargando canchas... y el botón de ingreso deshabilitado hasta terminar la carga.
+6. Después de cada recorrido, revisá Console. Debe haber 30 pruebas ejecutadas y ningún Assertion failed ni error de ejecución.
+
+
+
+25 Hacer Lighthouse sobre la publicación
+
+Lighthouse revisa una dirección y produce un informe. Para este obligatorio importan Accesibilidad y SEO con modo móvil. No reemplaza probar reservas ni demuestra por sí solo que todas las reglas del negocio estén correctas.
+
+1. En Chrome abrí una URL pública del sitio, no la dirección del repositorio ni el HTML abierto como archivo.
+2. Abrí DevTools y buscá Lighthouse. Puede estar dentro de >> o de la lista de paneles.
+3. Elegí Mobile o Móvil y el modo de navegación o carga de página. Seleccioná Accesibilidad y SEO; podés dejar otras categorías, pero no son las puntuaciones mínimas pedidas aquí.
+4. Generá el informe con Analyze page load o Run audit, según la interfaz. Esperá el resultado.
+5. Revisá las comprobaciones que fallan. Corregí el archivo correspondiente, publicá el cambio y repetí la auditoría afectada.
+6. Conservá una captura donde se vean la URL auditada, las dos puntuaciones y la identificación de la página. Guardá también el informe desde su menú si la opción está disponible.
+
+Estas acciones se apoyan en las referencias E7 y E8. Los nombres de botones pueden variar con Chrome; la configuración debe representar la misma prueba.
+
+Para Reservar y Mis reservas, ingresá antes como cliente. En la configuración de Lighthouse desactivá Clear storage o Borrar almacenamiento en esos casos: esa opción borra el almacenamiento de la prueba y podría eliminar la sesión. Verificá que el informe haya auditado el contenido privado, no solo el mensaje de acceso. Referencia E8.
+
+Auditá las cinco direcciones: la raíz, paginas/canchas.html, paginas/ingresar.html, paginas/reservar.html y paginas/mis-reservas.html. Registrá fecha, rol, dispositivo, puntuaciones y corrección realizada. No copies las puntuaciones anteriores como si fueran una prueba que acabás de ejecutar.
+
+Para una captura en Windows podés usar Recortes o Win+Shift+S y guardar la imagen. Usá nombres claros como lighthouse-canchas.png. En el PDF de entrega va una captura por página del sitio, no una sola de Inicio.
+
+
+
+26 Entender GitHub antes de subir
+
+Tu usuario es frontedprueba-lab. Tu repositorio existente es punto-de-juego. La dirección del código es https://github.com/frontedprueba-lab/punto-de-juego y la del sitio es https://frontedprueba-lab.github.io/punto-de-juego/. Son dos vistas distintas: en una se administran archivos, en la otra se ejecuta la página.
+
+Un repositorio es el conjunto de archivos con un historial. Un commit es un guardado identificado dentro de ese historial. main es la rama publicada en este proyecto. Publicar es hacer que GitHub Pages sirva esos archivos; guardar un cambio en el repositorio no significa que el navegador ya esté mostrando la nueva publicación.
+
+Para aprender desde cero, usá un repositorio nuevo llamado punto-de-juego-practica. Así podés ensayar sin reemplazar el trabajo actual. Para actualizar la entrega existente, utilizá punto-de-juego y conservá su estructura. No necesitás Git de consola para el procedimiento web de este manual.
+
+### Crear un repositorio de práctica
+
+1. Entrá a https://github.com/ e iniciá sesión personalmente. No compartas ni copies al proyecto tu contraseña de GitHub.
+2. Usá el menú de creación y New repository.
+3. Elegí tu cuenta como Owner y escribí punto-de-juego-practica.
+4. Elegí Public para publicar con el flujo gratuito de repositorio público. Usá únicamente los datos ficticios del ejercicio.
+5. Podés inicializar con README para tener la rama disponible. Ese README adicional forma parte de tu repositorio de práctica, no de la copia exacta de la entrega actual.
+6. Creá el repositorio y comprobá la cuenta y el nombre antes de subir archivos. Referencia E9.
+
+### Subir archivos conservando las carpetas
+
+En el repositorio, Add file y Upload files abre la carga. Podés arrastrar archivos y carpetas o elegir archivos. Conservá las rutas: index.html debe quedar en la raíz, junto a css, js, paginas, img, datos y documentos. No subas solo el ZIP esperando que GitHub lo descomprima. Referencia E10.
+
+Para una primera carga, arrastrá el contenido de la carpeta proyecto, incluidas sus subcarpetas, y revisá la lista de rutas antes de confirmar. No arrastres la carpeta general del curso ni la carpeta exterior proyecto como un nivel extra. Si tu navegador no conserva carpetas al seleccionarlas, usá el procedimiento por carpeta que sigue.
+
+1. Creá en GitHub un primer archivo real dentro de cada carpeta con Add file, Create new file: por ejemplo css/estilos.css, js/logica.js, paginas/canchas.html, datos/usuarios.json, img/icono.svg y documentos/enlace_publicado.txt. La barra / en el nombre crea el recorrido de carpeta.
+2. Copiá el contenido correspondiente desde tu archivo local, revisalo y guardá el commit. No inventes un archivo vacío extra para mantener una carpeta si ya vas a subir archivos reales.
+3. Entrá a la carpeta creada, usá Add file y Upload files y elegí los demás archivos locales de ESA carpeta. Para img subí complejo.jpg; para css subí bootstrap.min.css; para js subí el resto, incluido bootstrap.bundle.min.js.
+4. En la raíz subí index.html y leer_primero.txt y conservá .nojekyll. Revisá el árbol final con el esquema del capítulo 6.
+5. Si los archivos ya existen, subir el mismo nombre dentro de la misma carpeta actualiza su contenido. Comprobá la ubicación antes de confirmar.
+
+La elección de archivos comunes en una sola carpeta no debe aplanar todos los JS, imágenes y JSON en la raíz. Si el cuadro dice que estás subiendo a /js, subí solo archivos de js. La carga web tiene límites por archivo y por lote; los archivos de esta entrega forman un proyecto pequeño. Referencia E10.
+
+Escribí un mensaje de commit que describa el cambio real, por ejemplo Agregar formulario de ingreso o Corregir ruta de canchas. En tu repositorio personal, el flujo de esta práctica guarda directamente en main cuando la interfaz lo permite. Si tu cuenta tiene reglas que requieren otra rama y una propuesta de cambios, seguí ese flujo; no intentes desactivar las reglas.
+
+Un commit hecho hoy prueba que hoy se guardó esa versión. No demuestra por sí solo quién escribió cada línea ni cuándo se aprendió el tema. Conservá registros verdaderos de tu práctica; no inventes cambios ni fechas anteriores para la defensa.
+
+
+
+27 Publicar con GitHub Pages
+
+1. Abrí el repositorio que querés publicar y entrá a Settings.
+2. En su barra lateral elegí Pages.
+3. En Build and deployment, elegí Source y Deploy from a branch.
+4. Seleccioná la rama main y la carpeta /(root).
+5. Guardá con Save y esperá el despliegue. Revisá Actions si informa un fallo.
+6. Abrí el enlace que muestra Pages y comprobá Inicio. Referencia E11.
+
+Para el repositorio de práctica, la dirección será https://frontedprueba-lab.github.io/punto-de-juego-practica/. Para la entrega sigue siendo https://frontedprueba-lab.github.io/punto-de-juego/. Si usás otra cuenta o nombre, la dirección cambia.
+
+La selección /(root) busca el sitio en la raíz de la rama. No significa la carpeta principal de tu computadora. Si index.html quedó dentro de proyecto en GitHub, el enlace raíz esperado no encuentra esa portada. Corregí la estructura, conservando una copia local.
+
+Después de cada commit puede pasar un tiempo hasta que se vea el cambio. Primero comprobá el archivo en GitHub y el despliegue; después recargá el sitio, eventualmente con Ctrl+F5. Recargar no arregla un despliegue fallido ni una ruta equivocada.
+
+Probá enlaces, imagen, JSON, filtro, ingreso y reserva en la dirección pública. En GitHub Pages se distinguen nombres exactos: no cambies canchas.json por Canchas.json. Si hay un 404 en Network, compará la ruta solicitada con el árbol del repositorio.
+
+
+
+28 Actualizar y armar la entrega
+
+Para un cambio normal, trabajá primero en local, probá lo afectado, subí los archivos modificados a sus carpetas y comprobá el sitio público. Actualizá las evidencias si cambió lo auditado. Después comprimí la misma versión que publicaste.
+
+El archivo individual se llama obligatorio_villanueva.zip. Debe contener proyecto/index.html y las subcarpetas de proyecto. No debe contener todos los PDF y RAR del curso, herramientas de revisión, una carpeta node_modules ni una copia de práctica.
+
+En Windows seleccioná la carpeta proyecto, usá la opción de comprimir a ZIP y renombrá el resultado. Según la versión puede aparecer como Comprimir en archivo ZIP o en Enviar a, Carpeta comprimida. Abrí el ZIP después para revisar su estructura. Excluí archivos temporales de Word que empiecen con ~$ y no comprimas un ZIP anterior dentro del nuevo.
+
+El PDF de entrega no es este manual de estudio. Debe incluir carátula e índice, reparto real de tareas, seis capturas públicas de Lighthouse con correcciones y una autoevaluación de faltantes o mejoras. Para hacerlo en Word, escribí esos apartados, insertá las capturas propias y exportá o guardá como PDF. Abrí ese PDF y revisá todas sus páginas.
+
+Si el trabajo es individual, la tabla puede relacionar partes y archivos con Fernando Villanueva. Anotá las tareas que efectivamente hiciste y comprendés. El material de estudio ayuda a preparar la defensa, pero no reemplaza los controles de avance establecidos por el profesor.
+
+Antes de entregar: verificá nombre del ZIP, enlace público, PDF legible y correspondencia de versiones. La entrega por la plataforma y la defensa se realizan por tu cuenta. No alcanza con que el repositorio exista si Pages no está sirviendo el sitio.
+
+
+
+30 Preparar una defensa que puedas sostener
+
+Relacionar una técnica con un práctico demuestra que el procedimiento es compatible con el material. Para mostrar tu comprensión también necesitás explicar el recorrido y modificarlo. La evidencia de autoría o de avance debe ser real: registros de trabajo propios, versiones conservadas, controles y cambios que puedas reproducir. No inventes una historia de desarrollo a partir de este manual.
+
+Prepará una demostración breve con el editor y el navegador lado a lado. Mostrá una reserva completa, abrí la función que calcula su precio y explicá sus valores. Después cancelala y explicá por qué se libera el turno. Terminá con una modificación pequeña y su prueba.
+
+### Recorrido de exposición
+
+1. Presentá el problema: evitar superposiciones y unificar precios.
+2. Mostrá la estructura de carpetas y distinguí los datos del código.
+3. Distinguí visitante y cliente y mostrá dónde se comprueba la sesión.
+4. Mostrá la relación entre una tarjeta, su objeto y el componente que la crea.
+5. Seguí el precio nocturno de base 1000 hasta total 1200.
+6. Explicá la superposición de reservas con un bucle y comparaciones.
+7. Mostrá un JSON inicial y una reserva guardada en localStorage.
+8. Ejecutá console.assert y un caso de error controlado.
+9. Abrí el repositorio y diferenciá su URL del sitio publicado.
+10. Mostrá una captura de Lighthouse, las pruebas y el MER por separado.
+
+### Preguntas con respuestas orientativas
+
+¿Qué aporta HTML? La estructura y los elementos que la persona usa. ¿CSS? La presentación. ¿JavaScript? Las acciones y los cambios de datos y DOM. ¿JSON? El formato de los datos iniciales y del texto guardado.
+
+¿Por qué no funciona fetch con doble clic? La página queda bajo file:// y la lectura de otros archivos tiene restricciones; el ejercicio se sirve por HTTP con Live Server o Pages.
+
+¿Por qué se usa Number? Porque los campos entregan texto y las comparaciones de ids, días y turnos se hacen con números.
+
+¿Por qué una función devuelve null? Para informar que terminó la búsqueda sin coincidencia. El código comprueba ese resultado antes de leer propiedades.
+
+¿Qué diferencia hay entre return y console.log? return entrega un resultado a quien llamó; console.log solo lo muestra en la consola.
+
+¿Por qué se vacía una lista antes de dibujar? Porque se reconstruye toda la vista; sin vaciarla quedarían tarjetas anteriores duplicadas.
+
+¿Qué es una función pura en este proyecto? Una función de lógica que usa sus parámetros y devuelve un resultado sin modificar la página ni el almacenamiento, como calcularPrecio.
+
+¿Por qué hay dos await en leerArchivo? Uno espera la respuesta del pedido; otro espera la lectura y conversión de su cuerpo a datos.
+
+¿Qué representa inicioSitio? La promesa devuelta por la inicialización. Cada página la espera para no usar usuarios o sesión antes de cargarse.
+
+¿Para qué sirve preventDefault? Para que submit no realice el envío normal del formulario y la validación y el guardado queden a cargo del código.
+
+¿Por qué no hay socio ni descuento? Porque la nueva letra solo pide el recargo nocturno del 20 %. La versión anterior tenía otras reglas.
+
+¿Cómo se evita reservar dos canchas a la vez? El bucle encuentra una activa del mismo cliente, día y turno, aunque el canchaId sea diferente, y devuelve un error.
+
+¿Por qué se valida después de esperar? Porque se vuelven a leer los datos antes de confirmar, en caso de que la disponibilidad o la sesión hayan cambiado.
+
+¿Qué hace cancelar? Cambia el estado a cancelada, guarda y redibuja. Las validaciones solo cuentan activas, por eso se libera el turno.
+
+¿Por qué se guarda el precio en cada reserva? Para conservar el importe confirmado aunque después cambiara la tarifa base de la cancha.
+
+¿Por qué el JSON no cambió después de reservar? Porque el navegador guardó texto en localStorage. Pages sirve archivos y no escribe en el repositorio por una reserva.
+
+¿Por qué otra computadora no ve mis reservas? Porque no hay servidor compartido y el almacenamiento es local al navegador y origen.
+
+¿Cuáles archivos escribís y cuáles copiás? Los HTML, estilos propios, JSON y nueve JS son el código del proyecto; los dos archivos minificados de Bootstrap son la biblioteca externa solicitada. Debés poder señalar qué parte pertenece a cada grupo.
+
+¿El sitio calcula fechas de la próxima semana? No. La versión estudiada utiliza los días 1 a 7 de una única agenda y no maneja un calendario ni semanas históricas.
+
+¿Cómo se comprueba lo pedido? Con la lista de requisitos, pruebas de negocio, recorridos reales y Lighthouse de las cinco páginas de la versión publicada. Explicá también los límites: almacenamiento local y una sola agenda semanal.
+
+### Diez sesiones de práctica
+
+Sesión 1: crear carpetas, escribir una página mínima y abrir Live Server. Sesión 2: cambiar HTML, CSS y rutas sin romper enlaces. Sesión 3: tipos, arrays, objetos y buscar un objeto con un bucle. Sesión 4: precio y resumen sin DOM. Sesión 5: fetch, JSON y almacenamiento. Sesión 6: ingreso y menú según sesión. Sesión 7: componentes y filtro de canchas. Sesión 8: reservar y cancelar siguiendo los datos. Sesión 9: MER y pruebas completas. Sesión 10: publicar la práctica y simular una defensa con cambios.
+
+No son plazos obligatorios ni sesiones ya realizadas. Repetí una etapa si no podés explicar su ejemplo sin mirar. En registro_de_practica.txt tenés una plantilla vacía para anotar fecha real, archivo, cambio, práctico y resultado.
+

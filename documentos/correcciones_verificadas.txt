@@ -1,71 +1,26 @@
-REVISIÓN DE LA VERSIÓN SIMPLIFICADA
-1 de diciembre de 2026
+AUDITORÍA DE REQUISITOS - NUEVA LETRA
+Referencia: OBLIGATORIO FINAL FINAL - Letra.pdf (4 páginas).
 
-Referencia: Obligatorio_Final_Diseno_Web_II_y_Front_End.docx y material del curso
-aportado en la carpeta original. La explicación paso a paso identifica los archivos
-que respaldan las técnicas principales.
+1. Datos: tres clientes; seis canchas; al menos una de cada deporte. Campos conforme a la nueva letra. Reservas iniciales vacías.
+2. Visitante: Inicio, Canchas, Ingresar. Dos páginas privadas con contenido oculto y enlace de acceso.
+3. Cliente: bienvenida y nombre; menú Inicio, Canchas, Reservar, Mis reservas y Salir. Sesión persistente.
+4. Inicio: descripción, deportes, horarios, ubicación, contacto, imagen y enlaces a Canchas y Reservar.
+5. Canchas: tarjeta por cancha, nombre/deporte/precio/techo; carga, fallo, filtro, cantidad y enlaces según sesión.
+6. Ingreso: ambos campos obligatorios, errores asociados y mensaje genérico ante credenciales inválidas.
+7. Reserva: canchas desde archivo; día y turno; precio previo; tres campos obligatorios; cancha libre y no simultaneidad del cliente; errores por campo; confirmación y persistencia activa.
+8. Mis reservas: solo propias, activas y canceladas; cancelación libera turno; cantidad y total solo de activas; mensaje sin reservas.
+9. Precio: 20 % desde las 19 inclusive; 1000/10 = 1000, 1000/20 = 1200, 1500/19 = 1800. No descuento ni límite de dos al día.
+10. Separación: sin style, sin atributo style, sin JS inline ni manejadores onclick. HTML/CSS/JS en archivos propios.
+11. Carpetas: index en raíz, otras páginas en paginas; css/js/img/datos/documentos separadas; nombres minúsculos y rutas relativas.
+12. Semántica: header/nav/main/footer, un h1, títulos en orden, alt y labels. Bootstrap 5.3.8 con grilla, navbar colapsable, tarjetas card, formularios y CSS propio.
+13. SEO: cinco title y description propios y diferentes.
+14. Organización: funciones por tarea, compartido.js sin duplicar sesión/menú/lectura/guardado; lógica pura y componentes que devuelven elementos.
+15. Pruebas: 30 console.assert adaptados (se piden al menos 5), 27 grupos en navegador sin errores, cuatro anchos y menú móvil.
+16. Datos: fetch/async/await y try/catch; reservas y sesión en localStorage como JSON.
+17. Publicación: GitHub Pages; cinco auditorías públicas Mobile de Accesibilidad/SEO con 100/100.
+18. Entrega: obligatorio_villanueva.zip, enlace público y PDF de 12 páginas con carátula, índice, responsabilidad individual, capturas, revisiones y autoevaluación.
+19. MER: complemento separado solicitado por el estudiante; clientes, canchas y reservas con relaciones y restricciones. No se agrega una base de datos al código.
 
-AJUSTES DE CÓDIGO
-- Búsquedas con funciones y for...of que devuelven el objeto o null.
-- Filtros con bucles, condiciones y push.
-- Comprobación de errores recorriendo los campos conocidos.
-- Validación de enteros y múltiplos con el operador resto (%).
-- Identificadores nuevos con un bucle y una comparación.
-- Condicionales if/else en lugar de operadores ternarios.
-- Selección de cancha conservada temporalmente con localStorage.
-- Espera de la reserva con Promise, setTimeout y await, como en el práctico de Fetch.
-- Se conserva la separación de lógica, componentes, código compartido y páginas
-  porque la consigna la exige y el curso trabaja esa organización.
-- Se retiraron find, filter, some, Object.keys, Array.isArray, Number.isInteger,
-  Math.max, Math.round, trim, padStart, URLSearchParams, dataset y el evento storage.
-- La agenda utiliza los siete días de la próxima semana; no agrega calendario ni
-  administración de semanas distintas.
+Límites declarados: una sola agenda de próxima semana; almacenamiento local; sin sincronización entre dispositivos ni transacciones entre pestañas. La defensa y los controles personales de avance requieren trabajo y práctica del estudiante.
 
-AJUSTES DE DISEÑO
-- Cabecera azul, fondo gris claro, paneles blancos y tipografía Arial.
-- Grilla, formularios, tablas y menú plegable de Bootstrap 5.3.
-- Se quitaron el símbolo de marca, las bandas decorativas y los lemas de portada.
-- Se conservó la fotografía seleccionada para el proyecto.
-- Se corrigió el ancho de la foto para evitar desbordes en celular.
-- Lighthouse detectó bajo contraste en el enlace de contacto; se oscureció el color.
-- HTML indentado y archivos separados, sin estilos ni eventos incrustados.
-
-REQUISITOS COMPROBADOS
-1. Cuatro usuarios ficticios: un administrador y tres clientes, socios y no socio.
-2. Seis canchas iniciales, dos de cada deporte.
-3. Menú por rol, nombre visible, ingreso, persistencia y salida.
-4. Contenido privado oculto para visitantes y roles incorrectos.
-5. Inicio con descripción, deportes, horarios, ubicación, contacto e imagen.
-6. Catálogo de activas, filtro, estado de carga y error de fetch. El contador visible se retiró por solicitud; ese punto de la consigna no se cumple.
-7. Enlace de cliente con cancha preseleccionada; visitante hacia Ingresar.
-8. Ingreso con errores por campo y mensaje genérico para credenciales incorrectas.
-9. Reserva por día y turno, precio con recargo y descuento, confirmación tras 1,5 s.
-10. Rechazo de cancha ocupada o inactiva, simultaneidad del cliente y tercera diaria.
-11. Mis reservas, estados, cancelación, cantidad activa y total.
-12. Alta de canchas, validaciones, activación, desactivación y persistencia.
-13. Administración de reservas con nombre del cliente, filtros, suma y cancelación.
-14. Conservación de reservas al desactivar una cancha.
-15. Archivos, rutas relativas, semántica, metadatos, labels y texto alternativo.
-16. Pruebas de celular, tableta y escritorio en 320, 390, 768 y 1366 píxeles.
-17. Lógica sin DOM, componentes que devuelven elementos y código común compartido.
-18. 30 console.assert sin fallos; mínimo solicitado: ocho.
-19. 24 grupos de pruebas funcionales públicas sin errores de consola.
-20. Seis auditorías públicas Lighthouse Mobile: 100 en Accesibilidad y 100 en SEO.
-21. Carga lenta de usuarios: botón bloqueado y Enter no envía credenciales por URL.
-22. Antes de guardar se comprueba que la sesión continúe vigente.
-
-ALCANCE
-Los datos se conservan en el navegador. Cada pestaña actualiza su vista al cargar
-y después de sus propias acciones. No hay calendario, gestión de varias semanas,
-sincronización entre equipos ni garantía transaccional entre pestañas.
-La comparación se limita a los archivos aportados. No certifica clases orales,
-controles de avance, comprensión personal ni la aprobación de la defensa.
-
-ACTUALIZACIÓN SOLICITADA
-Se retiró el enlace Saltar al contenido de las seis páginas y se eliminó su estilo.
-Se conserva main y la navegación principal. Se actualizaron las auditorías públicas.
-
-AJUSTE DE TEXTOS
-Título Canchas sin lema ni cantidad visible. Ingreso con el título Ingresa tu cuenta,
-sin los dos textos introductorios ni la lista desplegable de cuentas de prueba.
-Las cuentas de demostración se conservan en el JSON y en las instrucciones.
+Las pruebas de lógica y los recorridos no prueban por sí solos autoría, conocimientos personales ni ausencia absoluta de errores. La matriz se basa en archivos y evidencia ejecutada.

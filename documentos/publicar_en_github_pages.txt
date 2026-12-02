@@ -1,40 +1,68 @@
-PUBLICAR PUNTO DE JUEGO EN GITHUB PAGES
-Fernando Villanueva - REDES Y SOFTWARE CTT
+PUBLICAR Y ACTUALIZAR EN GITHUB PAGES
 
-Estado: publicado y comprobado el 1 de diciembre de 2026.
-Sitio: https://frontedprueba-lab.github.io/punto-de-juego/
-Repositorio: https://github.com/frontedprueba-lab/punto-de-juego
-Cuenta: frontedprueba-lab. Rama: main. Carpeta: / (root).
-Las seis páginas obtuvieron 100 en Accesibilidad y 100 en SEO en Lighthouse Mobile. El PDF contiene las capturas públicas. Los pasos siguientes explican el procedimiento para repetir la publicación o mantenerla actualizada.
+## 26 Entender GitHub antes de subir
 
-1. Abrí https://github.com en tu navegador. Si arriba a la derecha aparece tu imagen o un círculo de usuario, presionalo y elegí Your profile. La dirección de la barra es el enlace de tu perfil. Si aparece Sign in, iniciá sesión vos mismo.
+Tu usuario es frontedprueba-lab. Tu repositorio existente es punto-de-juego. La dirección del código es https://github.com/frontedprueba-lab/punto-de-juego y la del sitio es https://frontedprueba-lab.github.io/punto-de-juego/. Son dos vistas distintas: en una se administran archivos, en la otra se ejecuta la página.
 
-2. En tu perfil elegí Repositories y abrí punto-de-juego. frontedprueba-lab es el nombre de la cuenta. Un repositorio es la carpeta del proyecto en GitHub.
+Un repositorio es el conjunto de archivos con un historial. Un commit es un guardado identificado dentro de ese historial. main es la rama publicada en este proyecto. Publicar es hacer que GitHub Pages sirva esos archivos; guardar un cambio en el repositorio no significa que el navegador ya esté mostrando la nueva publicación.
 
-3. El repositorio de esta entrega ya está creado y es público. Si repetís el procedimiento para otro proyecto: botón +, New repository, nombre nuevo, Public, Create repository. El sitio de esta entrega solo utiliza cuentas ficticias de demostración.
+Para aprender desde cero, usá un repositorio nuevo llamado punto-de-juego-practica. Así podés ensayar sin reemplazar el trabajo actual. Para actualizar la entrega existente, utilizá punto-de-juego y conservá su estructura. No necesitás Git de consola para el procedimiento web de este manual.
 
-4. Entrá al repositorio. Elegí Add file y Upload files, o uploading an existing file si el repositorio está vacío. Abrí la carpeta proyecto de esta entrega. Arrastrá SU CONTENIDO a GitHub: index.html, css, js, img, datos, paginas, documentos y leer_primero.txt. Si no se muestra .nojekyll, no impide publicar este sitio de HTML simple. No subas obligatorio_villanueva.zip ni la carpeta trabajo-final, que contiene herramientas de revisión grandes.
+### Crear un repositorio de práctica
 
-5. Verificá en la pantalla de subida que index.html no quede dentro de otra carpeta proyecto. Escribí un mensaje de cambio, por ejemplo Primera versión del obligatorio, y presioná Commit changes.
+1. Entrá a https://github.com/ e iniciá sesión personalmente. No compartas ni copies al proyecto tu contraseña de GitHub.
+2. Usá el menú de creación y New repository.
+3. Elegí tu cuenta como Owner y escribí punto-de-juego-practica.
+4. Elegí Public para publicar con el flujo gratuito de repositorio público. Usá únicamente los datos ficticios del ejercicio.
+5. Podés inicializar con README para tener la rama disponible. Ese README adicional forma parte de tu repositorio de práctica, no de la copia exacta de la entrega actual.
+6. Creá el repositorio y comprobá la cuenta y el nombre antes de subir archivos. Referencia E9.
 
-6. Entrá a Settings del repositorio. En el menú lateral elegí Pages. En Source elegí Deploy from a branch. En Branch elegí main y / (root). Presioná Save. Esperá a que la publicación termine; no siempre es inmediata.
+### Subir archivos conservando las carpetas
 
-7. Cuando Pages muestre Your site is live at, abrí Visit site. Copiá la dirección EXACTA que muestra GitHub. No se puede asegurar una dirección sin conocer el usuario y el repositorio reales.
+En el repositorio, Add file y Upload files abre la carga. Podés arrastrar archivos y carpetas o elegir archivos. Conservá las rutas: index.html debe quedar en la raíz, junto a css, js, paginas, img, datos y documentos. No subas solo el ZIP esperando que GitHub lo descomprima. Referencia E10.
 
-8. Probá las seis páginas. Ingresá como cliente y como administrador. Revisá que los datos persistan al recargar. Si aparece 404, verificá que el archivo sea index.html en minúsculas y esté en la raíz. Si faltan estilos o imágenes, revisá la ubicación y los nombres de las carpetas.
+Para una primera carga, arrastrá el contenido de la carpeta proyecto, incluidas sus subcarpetas, y revisá la lista de rutas antes de confirmar. No arrastres la carpeta general del curso ni la carpeta exterior proyecto como un nivel extra. Si tu navegador no conserva carpetas al seleccionarlas, usá el procedimiento por carpeta que sigue.
 
-9. En Chrome abrí el sitio público y presioná F12. Buscá Lighthouse; puede estar en el menú de herramientas adicionales. Elegí Navigation y Mobile. Marcá Accessibility y SEO. Ejecutá Analyze page load. Se necesitan al menos 80 en ambas categorías, en cada página.
+1. Creá en GitHub un primer archivo real dentro de cada carpeta con Add file, Create new file: por ejemplo css/estilos.css, js/logica.js, paginas/canchas.html, datos/usuarios.json, img/icono.svg y documentos/enlace_publicado.txt. La barra / en el nombre crea el recorrido de carpeta.
+2. Copiá el contenido correspondiente desde tu archivo local, revisalo y guardá el commit. No inventes un archivo vacío extra para mantener una carpeta si ya vas a subir archivos reales.
+3. Entrá a la carpeta creada, usá Add file y Upload files y elegí los demás archivos locales de ESA carpeta. Para img subí complejo.jpg; para css subí bootstrap.min.css; para js subí el resto, incluido bootstrap.bundle.min.js.
+4. En la raíz subí index.html y leer_primero.txt y conservá .nojekyll. Revisá el árbol final con el esquema del capítulo 6.
+5. Si los archivos ya existen, subir el mismo nombre dentro de la misma carpeta actualiza su contenido. Comprobá la ubicación antes de confirmar.
 
-10. Auditá Inicio, Canchas, Ingresar, Reservar, Mis reservas y Administración. Para las páginas privadas, iniciá sesión con el rol correcto antes de auditar y conservá el almacenamiento. Verificá que el informe corresponda al formulario o lista real y no solamente al mensaje de acceso denegado. Guardá una captura donde se vean la URL pública y los dos puntajes de cada página. Guardá también el HTML del informe si es posible.
+La elección de archivos comunes en una sola carpeta no debe aplanar todos los JS, imágenes y JSON en la raíz. Si el cuadro dice que estás subiendo a /js, subí solo archivos de js. La carga web tiene límites por archivo y por lote; los archivos de esta entrega forman un proyecto pequeño. Referencia E10.
 
-11. Si alguna categoría queda por debajo de 80, abrí sus avisos, corregí el código, subí los archivos modificados y repetí la auditoría. No escribas correcciones que no realizaste ni inventes puntajes. El informe incluido trae una revisión local previa, identificada como local.
+Escribí un mensaje de commit que describa el cambio real, por ejemplo Agregar formulario de ingreso o Corregir ruta de canchas. En tu repositorio personal, el flujo de esta práctica guarda directamente en main cuando la interfaz lo permite. Si tu cuenta tiene reglas que requieren otra rama y una propuesta de cambios, seguí ese flujo; no intentes desactivar las reglas.
 
-12. El PDF de esta versión ya incluye la URL pública, las seis capturas del sitio publicado y las correcciones realizadas. Cuando cambies el código, actualizá las evidencias y la autoevaluación para que describan la nueva versión.
+Un commit hecho hoy prueba que hoy se guardó esa versión. No demuestra por sí solo quién escribió cada línea ni cuándo se aprendió el tema. Conservá registros verdaderos de tu práctica; no inventes cambios ni fechas anteriores para la defensa.
 
-13. Armá de nuevo obligatorio_villanueva.zip con la carpeta proyecto actualizada. El código dentro del ZIP debe coincidir con el publicado. No copies datos personales ni contraseñas reales: usuarios.json utiliza exclusivamente cuentas ficticias del ejercicio.
+## 27 Publicar con GitHub Pages
 
-14. Subí a la plataforma el ZIP y el PDF definitivo, y pegá el enlace de Pages en el campo de entrega que corresponda. No se realiza la entrega académica desde este proyecto automáticamente.
+1. Abrí el repositorio que querés publicar y entrá a Settings.
+2. En su barra lateral elegí Pages.
+3. En Build and deployment, elegí Source y Deploy from a branch.
+4. Seleccioná la rama main y la carpeta /(root).
+5. Guardá con Save y esperá el despliegue. Revisá Actions si informa un fallo.
+6. Abrí el enlace que muestra Pages y comprobá Inicio. Referencia E11.
 
-Ayuda oficial:
-https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
-https://developer.chrome.com/docs/lighthouse/overview/
+Para el repositorio de práctica, la dirección será https://frontedprueba-lab.github.io/punto-de-juego-practica/. Para la entrega sigue siendo https://frontedprueba-lab.github.io/punto-de-juego/. Si usás otra cuenta o nombre, la dirección cambia.
+
+La selección /(root) busca el sitio en la raíz de la rama. No significa la carpeta principal de tu computadora. Si index.html quedó dentro de proyecto en GitHub, el enlace raíz esperado no encuentra esa portada. Corregí la estructura, conservando una copia local.
+
+Después de cada commit puede pasar un tiempo hasta que se vea el cambio. Primero comprobá el archivo en GitHub y el despliegue; después recargá el sitio, eventualmente con Ctrl+F5. Recargar no arregla un despliegue fallido ni una ruta equivocada.
+
+Probá enlaces, imagen, JSON, filtro, ingreso y reserva en la dirección pública. En GitHub Pages se distinguen nombres exactos: no cambies canchas.json por Canchas.json. Si hay un 404 en Network, compará la ruta solicitada con el árbol del repositorio.
+
+## 28 Actualizar y armar la entrega
+
+Para un cambio normal, trabajá primero en local, probá lo afectado, subí los archivos modificados a sus carpetas y comprobá el sitio público. Actualizá las evidencias si cambió lo auditado. Después comprimí la misma versión que publicaste.
+
+El archivo individual se llama obligatorio_villanueva.zip. Debe contener proyecto/index.html y las subcarpetas de proyecto. No debe contener todos los PDF y RAR del curso, herramientas de revisión, una carpeta node_modules ni una copia de práctica.
+
+En Windows seleccioná la carpeta proyecto, usá la opción de comprimir a ZIP y renombrá el resultado. Según la versión puede aparecer como Comprimir en archivo ZIP o en Enviar a, Carpeta comprimida. Abrí el ZIP después para revisar su estructura. Excluí archivos temporales de Word que empiecen con ~$ y no comprimas un ZIP anterior dentro del nuevo.
+
+El PDF de entrega no es este manual de estudio. Debe incluir carátula e índice, reparto real de tareas, seis capturas públicas de Lighthouse con correcciones y una autoevaluación de faltantes o mejoras. Para hacerlo en Word, escribí esos apartados, insertá las capturas propias y exportá o guardá como PDF. Abrí ese PDF y revisá todas sus páginas.
+
+Si el trabajo es individual, la tabla puede relacionar partes y archivos con Fernando Villanueva. Anotá las tareas que efectivamente hiciste y comprendés. El material de estudio ayuda a preparar la defensa, pero no reemplaza los controles de avance establecidos por el profesor.
+
+Antes de entregar: verificá nombre del ZIP, enlace público, PDF legible y correspondencia de versiones. La entrega por la plataforma y la defensa se realizan por tu cuenta. No alcanza con que el repositorio exista si Pages no está sirviendo el sitio.
+

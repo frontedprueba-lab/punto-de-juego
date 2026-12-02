@@ -1,0 +1,16 @@
+CAMBIOS POR LA NUEVA LETRA
+
+Referencia: OBLIGATORIO FINAL FINAL - Letra.pdf.
+- Cinco páginas. Se retiran Administración y su archivo JavaScript.
+- usuarios.json tiene tres clientes y solo usuario, contrasena, nombreCompleto.
+- canchas.json tiene id, nombre, deporte, precio y techada; se elimina activa.
+- calcularPrecio recibe dos parámetros y solo suma el 20 % desde las 19.
+- Se eliminan el descuento y el límite diario de dos reservas.
+- Se elimina la espera de 1500 ms y la función esperar.
+- La cantidad de canchas mostradas se reincorpora porque la nueva letra la exige.
+- Se simplifican menú, acceso, cancelación y componentes al alcance de clientes.
+- Las canchas se leen del JSON; solo las reservas usan prioridad de localStorage.
+- Se adaptan las 30 pruebas y la documentación a la nueva versión.
+- El MER es un complemento solicitado aparte; no se agrega SQL al sitio.
+
+No se modifican los archivos de la carpeta personal punto-de-juego-practica ni los avances que el estudiante ya haya escrito allí. La copia de referencia del tutorial se actualiza para comparar.

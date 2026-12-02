@@ -1,41 +1,35 @@
-RESULTADOS DE VERIFICACIÓN DEL SITIO PUBLICADO
-Punto de Juego
-https://frontedprueba-lab.github.io/punto-de-juego/
+PRUEBAS DE LA PUBLICACIÓN ACTUALIZADA
 
-30 console.assert: 30 correctos, 0 fallos.
+Sitio: https://frontedprueba-lab.github.io/punto-de-juego/
+Fecha UTC: 2026-12-02T02:57:13.308Z
+30 console.assert aprobados; 27 grupos de pruebas; sin errores JS.
 
-Recorrido del navegador
-1. OK - Inicio, imagen, títulos y navegación de visitante
-2. OK - Protección de las tres páginas privadas para visitante
-3. OK - Seis canchas, filtro por deporte y enlace del visitante
-4. OK - Ingreso vacío y credenciales incorrectas con mensajes exigidos
-5. OK - Ingreso válido y sesión persistente al recargar
-6. OK - Cliente sin acceso al contenido de administración
-7. OK - Cancha preseleccionada desde el catálogo
-8. OK - Reserva incompleta con errores junto a cada campo
-9. OK - Precio socio nocturno 1080, espera 1,5 segundos y bloqueo de doble envío
-10. OK - Rechazo de dos canchas para el mismo cliente y turno
-11. OK - Dos reservas permitidas y tercera rechazada el mismo día
-12. OK - Mis reservas, total, cancelación y persistencia
-13. OK - Reserva cancelada libera turno y cupo del día
-14. OK - Cada cliente solo ve sus reservas
-15. OK - Superposición entre clientes rechazada y precio nocturno no socio 1200
-16. OK - Alta de cancha valida nombre, deporte, precio y duplicados
-17. OK - Alta, desactivación y persistencia de canchas
-18. OK - Administrador ve nombres, filtra y cancela reservas de otro usuario
-19. OK - Canchas desactivadas ocultas y reservas anteriores conservadas
-20. OK - Diseño sin desbordes en 320, 390, 768 y 1366 px y menú colapsable
-21. OK - Administración adaptable y tabla con desplazamiento interno
-22. OK - Consola sin errores ni fallos de console.assert en el recorrido completo
-23. OK - Formulario de ingreso sin desbordes en celular de 320 px
-24. OK - Fallo de fetch informado en la página
+1. 30 console.assert de precios, reglas y resúmenes aprobados
+2. Menú de visitante exacto
+3. Dos páginas privadas bloqueadas al visitante con enlace a Ingresar
+4. Seis canchas, filtro por tres deportes, contador y destino de visitante
+5. Campos obligatorios y mensaje genérico de ingreso
+6. Ingreso, bienvenida, nombre, menú de cliente y persistencia al cambiar página
+7. Tres campos obligatorios de reserva con mensajes asociados
+8. Precio anticipado sin elegir día y sin descuento: 1000 + 200 = 1200
+9. Confirmación y guardado JSON de reserva activa
+10. Rechazo de cancha, día y turno ya ocupados
+11. Rechazo de dos canchas simultáneas del mismo cliente
+12. Segunda y tercera reserva del día permitidas en turnos diferentes
+13. Mis reservas: tres propias, total 3600 y persistencia tras navegar
+14. Cancelar conserva tarjeta, libera turno, quita botón y recalcula total persistente
+15. Salir borra sesión y oculta contenido privado
+16. Otro cliente no ve reservas ajenas y recibe mensaje sin reservas
+17. Turno cancelado se reutiliza y turno activo ajeno sigue bloqueado
+18. Comprobación de propiedad antes de cancelar
+19. Sesión revocada no permite guardar desde formulario abierto
+20. Tarjeta de cliente abre Reservar y preselecciona la cancha
+21. Cinco páginas sin desborde horizontal en 320, 390, 768 y 1366 píxeles
+22. Menú móvil abre y cierra con clic y teclado
+23. Sin errores de JavaScript ni fallos assert durante el recorrido
+24. Carga lenta de usuarios mantiene el ingreso deshabilitado
+25. Mensaje visible ante error de canchas: 404
+26. Mensaje visible ante error de canchas: json
+27. Estado Cargando canchas visible durante fetch
 
-Lighthouse Mobile sobre GitHub Pages
-Inicio: Accesibilidad 100; SEO 100 - https://frontedprueba-lab.github.io/punto-de-juego/
-Canchas: Accesibilidad 100; SEO 100 - https://frontedprueba-lab.github.io/punto-de-juego/paginas/canchas.html
-Ingresar: Accesibilidad 100; SEO 100 - https://frontedprueba-lab.github.io/punto-de-juego/paginas/ingresar.html
-Reservar: Accesibilidad 100; SEO 100 - https://frontedprueba-lab.github.io/punto-de-juego/paginas/reservar.html
-Mis reservas: Accesibilidad 100; SEO 100 - https://frontedprueba-lab.github.io/punto-de-juego/paginas/mis-reservas.html
-Administración: Accesibilidad 100; SEO 100 - https://frontedprueba-lab.github.io/punto-de-juego/paginas/administracion.html
-
-Auditorías públicas ejecutadas el 1 de diciembre de 2026.
+Lighthouse Mobile: las cinco páginas obtuvieron 100 en Accesibilidad y 100 en SEO. Evidencias en auditorias_publicas.zip e informe_villanueva.pdf.
