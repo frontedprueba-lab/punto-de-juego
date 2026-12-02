@@ -4,14 +4,8 @@ function mostrarBienvenida() {
     const resultado = document.getElementById("resultado-ingreso");
     resultado.innerHTML = "";
     resultado.appendChild(crearTexto("p", "Bienvenido/a, " + usuarioActual.nombreCompleto + ".", "mensaje-exito"));
-    let texto = "Ir a Administración";
-    let destino = "administracion.html";
-    if (usuarioActual.rol === "cliente") {
-        texto = "Ir a Mis reservas";
-        destino = "mis-reservas.html";
-    }
-    const enlace = crearTexto("a", texto, "btn btn-primary");
-    enlace.href = destino;
+    const enlace = crearTexto("a", "Ir a Mis reservas", "btn btn-primary");
+    enlace.href = "mis-reservas.html";
     resultado.appendChild(enlace);
     document.getElementById("formulario-ingreso").hidden = true;
 }

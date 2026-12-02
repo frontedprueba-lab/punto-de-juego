@@ -17,10 +17,9 @@ function mostrarPrecio() {
         detalle.appendChild(crearTexto("p", "Elegí una cancha y un turno para conocer el precio final."));
         return;
     }
-    const precio = calcularPrecio(cancha.precio, solicitud.turno, usuarioActual.socio);
+    const precio = calcularPrecio(cancha.precio, solicitud.turno);
     detalle.appendChild(crearTexto("p", "Tarifa base: " + formatearPrecio(precio.base)));
     detalle.appendChild(crearTexto("p", "Recargo nocturno (20 %): " + formatearPrecio(precio.recargo)));
-    detalle.appendChild(crearTexto("p", "Descuento de socio (10 %): " + formatearPrecio(precio.descuento)));
     detalle.appendChild(crearTexto("p", "Precio final: " + formatearPrecio(precio.total), "fw-bold"));
 }
 
@@ -35,17 +34,11 @@ function mostrarConfirmacion(reserva, cancha) {
     resultado.appendChild(enlace);
 }
 
-function esperar(milisegundos) {
-    return new Promise(function (resolver) {
-        setTimeout(resolver, milisegundos);
-    });
-}
-
 async function guardarReserva(solicitud) {
-    // Se vuelve a leer para comprobar la disponibilidad después de la espera.
+    // Se vuelve a leer para comprobar la disponibilidad antes de guardar.
     canchasReserva = await cargarColeccion("canchas");
     const reservas = await cargarColeccion("reservas");
-    exigirSesionVigente("cliente");
+    exigirSesionVigente();
     const errores = validarReserva(solicitud, canchasReserva, reservas, usuarioActual);
     mostrarErrores(errores, ["cancha", "dia", "turno"]);
     if (hayErrores(errores, ["cancha", "dia", "turno"])) {
@@ -59,7 +52,7 @@ async function guardarReserva(solicitud) {
             id = reserva.id + 1;
         }
     }
-    const precio = calcularPrecio(cancha.precio, solicitud.turno, usuarioActual.socio);
+    const precio = calcularPrecio(cancha.precio, solicitud.turno);
     const nueva = { id: id, usuario: usuarioActual.usuario, canchaId: cancha.id,
         dia: solicitud.dia, turno: solicitud.turno, precio: precio.total, estado: "activa" };
     reservas.push(nueva);
@@ -76,13 +69,12 @@ async function procesarReserva(evento) {
     try {
         canchasReserva = await cargarColeccion("canchas");
         const reservas = await cargarColeccion("reservas");
-        exigirSesionVigente("cliente");
+        exigirSesionVigente();
         const solicitud = obtenerSolicitud();
         const errores = validarReserva(solicitud, canchasReserva, reservas, usuarioActual);
         mostrarErrores(errores, ["cancha", "dia", "turno"]);
         if (!hayErrores(errores, ["cancha", "dia", "turno"])) {
             resultado.textContent = "Procesando reserva...";
-            await esperar(1500);
             await guardarReserva(solicitud);
         }
     } catch (error) {
@@ -94,9 +86,7 @@ async function procesarReserva(evento) {
 function completarOpcionesReserva() {
     const selectCancha = document.getElementById("cancha");
     for (const cancha of canchasReserva) {
-        if (cancha.activa) {
-            agregarOpcion(selectCancha, cancha.id, cancha.nombre + " · " + nombresDeportes[cancha.deporte]);
-        }
+        agregarOpcion(selectCancha, cancha.id, cancha.nombre + " · " + nombresDeportes[cancha.deporte]);
     }
     for (let dia = 1; dia <= 7; dia++) {
         agregarOpcion(document.getElementById("dia"), dia, diasSemana[dia - 1]);
@@ -106,7 +96,7 @@ function completarOpcionesReserva() {
     }
     const elegida = leerGuardado("pdj_cancha_elegida");
     const cancha = buscarCancha(canchasReserva, elegida);
-    if (cancha !== null && cancha.activa) {
+    if (cancha !== null) {
         selectCancha.value = cancha.id;
     }
     localStorage.removeItem("pdj_cancha_elegida");
@@ -114,7 +104,7 @@ function completarOpcionesReserva() {
 
 async function iniciarReservar() {
     await inicioSitio;
-    if (!comprobarAcceso("cliente")) {
+    if (!comprobarAcceso()) {
         return;
     }
     try {

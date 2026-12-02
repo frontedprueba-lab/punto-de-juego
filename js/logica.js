@@ -52,24 +52,20 @@ function hayErrores(errores, campos) {
     return false;
 }
 
-function calcularPrecio(precioBase, turno, socio) {
+function calcularPrecio(precioBase, turno) {
     let recargo = 0;
     if (turno >= 19) {
         recargo = precioBase * 0.20;
     }
-    let descuento = 0;
-    if (socio) {
-        descuento = (precioBase + recargo) * 0.10;
-    }
-    const total = precioBase + recargo - descuento;
-    return { base: precioBase, recargo: recargo, descuento: descuento, total: total };
+    const total = precioBase + recargo;
+    return { base: precioBase, recargo: recargo, total: total };
 }
 
 function validarReserva(solicitud, canchas, reservas, usuario) {
     const errores = {};
     const cancha = buscarCancha(canchas, solicitud.canchaId);
-    if (cancha === null || !cancha.activa) {
-        errores.cancha = "Elegí una cancha activa. Esta cancha no está disponible.";
+    if (cancha === null) {
+        errores.cancha = "Elegí una cancha disponible.";
     }
     if (solicitud.dia < 1 || solicitud.dia > 7 || solicitud.dia % 1 !== 0) {
         errores.dia = "Elegí un día de lunes a domingo.";
@@ -77,46 +73,21 @@ function validarReserva(solicitud, canchas, reservas, usuario) {
     if (solicitud.turno < 9 || solicitud.turno > 22 || solicitud.turno % 1 !== 0) {
         errores.turno = "Elegí un turno entre las 09:00 y las 22:00.";
     }
-    if (usuario === null || usuario.rol !== "cliente") {
+    if (usuario === null) {
         errores.cancha = "Necesitás iniciar sesión como cliente para reservar.";
         return errores;
     }
-    let cantidadDelDia = 0;
     for (const reserva of reservas) {
         if (reserva.estado === "activa" && reserva.dia === solicitud.dia) {
             if (reserva.canchaId === solicitud.canchaId && reserva.turno === solicitud.turno) {
                 errores.turno = "La cancha ya está reservada en ese día y turno.";
             }
             if (reserva.usuario === usuario.usuario) {
-                cantidadDelDia = cantidadDelDia + 1;
                 if (reserva.turno === solicitud.turno) {
                     errores.turno = "Ya tenés una reserva activa en ese turno, aunque sea en otra cancha.";
                 }
             }
         }
-    }
-    if (cantidadDelDia >= 2) {
-        errores.dia = "Ya alcanzaste el máximo de dos reservas activas para ese día.";
-    }
-    return errores;
-}
-
-function validarCancha(nombre, deporte, precio, canchas) {
-    const errores = {};
-    const nombreLimpio = limpiarTexto(nombre);
-    if (nombreLimpio === "") {
-        errores.nombre = "Escribí el nombre de la cancha.";
-    }
-    for (const cancha of canchas) {
-        if (limpiarTexto(cancha.nombre).toLowerCase() === nombreLimpio.toLowerCase()) {
-            errores.nombre = "Ya existe una cancha con ese nombre, incluso si está desactivada.";
-        }
-    }
-    if (deporte !== "futbol" && deporte !== "padel" && deporte !== "basquetbol") {
-        errores.deporte = "Elegí uno de los tres deportes.";
-    }
-    if (precio <= 0 || precio % 1 !== 0 || precio % 100 !== 0) {
-        errores.precio = "El precio debe ser un entero mayor que cero y múltiplo de 100.";
     }
     return errores;
 }

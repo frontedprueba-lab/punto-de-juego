@@ -12,7 +12,7 @@ function crearTarjetaCancha(cancha) {
     const columna = document.createElement("div");
     columna.className = "col-md-6 col-lg-4";
     const tarjeta = document.createElement("article");
-    tarjeta.className = "panel tarjeta-cancha";
+    tarjeta.className = "card panel tarjeta-cancha";
     tarjeta.appendChild(crearTexto("h2", cancha.nombre, "h4"));
     tarjeta.appendChild(crearTexto("p", nombresDeportes[cancha.deporte]));
     let techo = "Cancha al aire libre";
@@ -23,7 +23,7 @@ function crearTarjetaCancha(cancha) {
     tarjeta.appendChild(crearTexto("p", "Precio por hora: " + formatearPrecio(cancha.precio)));
     const enlace = crearTexto("a", "Reservar " + cancha.nombre, "btn btn-primary");
     enlace.href = "ingresar.html";
-    if (usuarioActual !== null && usuarioActual.rol === "cliente") {
+    if (usuarioActual !== null) {
         enlace.href = "reservar.html";
         enlace.addEventListener("click", function (evento) {
             try {
@@ -40,19 +40,16 @@ function crearTarjetaCancha(cancha) {
     return columna;
 }
 
-function crearElementoReserva(reserva, cancha, nombreCliente, alCancelar, nivelTitulo) {
+function crearElementoReserva(reserva, cancha, alCancelar) {
     const columna = document.createElement("div");
     columna.className = "col-md-6 col-lg-4";
     const tarjeta = document.createElement("article");
-    tarjeta.className = "panel tarjeta-reserva";
+    tarjeta.className = "card panel tarjeta-reserva";
     let nombreCancha = "Cancha no disponible";
     if (cancha !== null) {
         nombreCancha = cancha.nombre;
     }
-    tarjeta.appendChild(crearTexto(nivelTitulo, nombreCancha, "h4"));
-    if (nombreCliente !== "") {
-        tarjeta.appendChild(crearTexto("p", "Cliente: " + nombreCliente));
-    }
+    tarjeta.appendChild(crearTexto("h2", nombreCancha, "h4"));
     const dia = diasSemana[reserva.dia - 1];
     tarjeta.appendChild(crearTexto("p", dia + " · " + formatearTurno(reserva.turno)));
     tarjeta.appendChild(crearTexto("p", "Precio: " + formatearPrecio(reserva.precio)));

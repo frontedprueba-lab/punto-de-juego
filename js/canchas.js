@@ -6,14 +6,15 @@ function mostrarCanchas() {
     lista.innerHTML = "";
     let cantidad = 0;
     for (const cancha of canchasCatalogo) {
-        if (cancha.activa && (filtro === "" || cancha.deporte === filtro)) {
+        if (filtro === "" || cancha.deporte === filtro) {
             lista.appendChild(crearTarjetaCancha(cancha));
             cantidad = cantidad + 1;
         }
     }
+    document.getElementById("cantidad-canchas").textContent = "Canchas mostradas: " + cantidad;
     document.getElementById("estado-canchas").textContent = "";
     if (cantidad === 0) {
-        document.getElementById("estado-canchas").textContent = "No hay canchas activas para ese deporte.";
+        document.getElementById("estado-canchas").textContent = "No hay canchas para ese deporte.";
     }
 }
 

@@ -5,7 +5,7 @@ if (document.getElementById("inicio") !== null) {
 }
 const diasSemana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
 const nombresDeportes = { futbol: "Fútbol 5", padel: "Pádel", basquetbol: "Básquetbol" };
-const clavesDatos = { canchas: "pdj_canchas", reservas: "pdj_reservas", sesion: "pdj_sesion" };
+const clavesDatos = { reservas: "pdj_reservas", sesion: "pdj_sesion" };
 let usuarios = [];
 let usuarioActual = null;
 
@@ -31,9 +31,11 @@ async function leerArchivo(nombre) {
 }
 
 async function cargarColeccion(nombre) {
-    const guardados = leerGuardado(clavesDatos[nombre]);
-    if (guardados !== null) {
-        return guardados;
+    if (nombre === "reservas") {
+        const guardados = leerGuardado(clavesDatos.reservas);
+        if (guardados !== null) {
+            return guardados;
+        }
     }
     const iniciales = await leerArchivo(nombre);
     return iniciales;
@@ -67,12 +69,8 @@ function mostrarMenu() {
         menu.appendChild(crearEnlaceMenu("Ingresar", "paginas/ingresar.html", "ingresar"));
         return;
     }
-    if (usuarioActual.rol === "cliente") {
-        menu.appendChild(crearEnlaceMenu("Reservar", "paginas/reservar.html", "reservar"));
-        menu.appendChild(crearEnlaceMenu("Mis reservas", "paginas/mis-reservas.html", "mis-reservas"));
-    } else {
-        menu.appendChild(crearEnlaceMenu("Administración", "paginas/administracion.html", "administracion"));
-    }
+    menu.appendChild(crearEnlaceMenu("Reservar", "paginas/reservar.html", "reservar"));
+    menu.appendChild(crearEnlaceMenu("Mis reservas", "paginas/mis-reservas.html", "mis-reservas"));
     const itemNombre = document.createElement("li");
     const nombre = document.createElement("span");
     nombre.className = "nombre-sesion";
@@ -100,7 +98,7 @@ function cerrarSesion() {
         const contenido = document.getElementById("contenido-protegido");
         if (contenido !== null) {
             contenido.hidden = true;
-            comprobarAcceso("");
+            comprobarAcceso();
         }
         const formulario = document.getElementById("formulario-ingreso");
         if (formulario !== null) {
@@ -113,9 +111,9 @@ function cerrarSesion() {
     }
 }
 
-function comprobarAcceso(rol) {
+function comprobarAcceso() {
     let permitido = false;
-    if (usuarioActual !== null && usuarioActual.rol === rol) {
+    if (usuarioActual !== null) {
         permitido = true;
     }
     const contenido = document.getElementById("contenido-protegido");
@@ -134,13 +132,10 @@ function comprobarAcceso(rol) {
     return permitido;
 }
 
-function exigirSesionVigente(rol) {
+function exigirSesionVigente() {
     const sesion = leerGuardado(clavesDatos.sesion);
     if (usuarioActual === null || sesion === null || sesion.usuario !== usuarioActual.usuario) {
         throw new Error("La sesión cambió. Volvé a ingresar con una cuenta habilitada.");
-    }
-    if (rol !== "" && usuarioActual.rol !== rol) {
-        throw new Error("Esta cuenta no tiene permiso para realizar el cambio.");
     }
 }
 
@@ -198,12 +193,12 @@ function agregarOpcion(select, valor, texto) {
 
 async function cancelarReserva(id) {
     const reservas = await cargarColeccion("reservas");
-    exigirSesionVigente("");
+    exigirSesionVigente();
     const reserva = buscarReserva(reservas, id);
     if (reserva === null || reserva.estado !== "activa") {
         throw new Error("La reserva ya no está activa. Recargá la página.");
     }
-    if (usuarioActual.rol !== "administrador" && reserva.usuario !== usuarioActual.usuario) {
+    if (reserva.usuario !== usuarioActual.usuario) {
         throw new Error("No tenés permiso para cancelar esta reserva.");
     }
     reserva.estado = "cancelada";

@@ -27,13 +27,13 @@ async function mostrarMisReservas() {
     }
     for (const reserva of propias) {
         const cancha = buscarCancha(canchas, reserva.canchaId);
-        lista.appendChild(crearElementoReserva(reserva, cancha, "", procesarCancelacionCliente, "h2"));
+        lista.appendChild(crearElementoReserva(reserva, cancha, procesarCancelacionCliente));
     }
 }
 
 async function iniciarMisReservas() {
     await inicioSitio;
-    if (!comprobarAcceso("cliente")) { return; }
+    if (!comprobarAcceso()) { return; }
     try {
         await mostrarMisReservas();
     } catch (error) {
